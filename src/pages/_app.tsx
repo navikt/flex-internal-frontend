@@ -51,6 +51,7 @@ function MyApp({ Component, pageProps }: AppProps): JSX.Element {
         '/aareg': 'Se rådata fra Aa-registeret',
         '/sigrun': 'Se rådata fra Sigrun',
         '/arbeidssoker': 'Se rådata fra Arbeidssøkerregisteret',
+        '/yrkesskade': 'Se rådata fra yrkesskadesaker',
         '/vedtaksperioder': 'Vis vedtaksperioder fra flex-inntektsmelding-status',
         '/ventetid': 'Vis ventetidsberegning fra flex-syketilfelle',
         '/syketilfellebiter': 'Vis syketilfellebiter fra flex-syketilfelle',

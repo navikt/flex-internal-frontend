@@ -512,6 +512,30 @@ export async function mockApi(opts: BackendProxyOpts): Promise<void> {
         res.end()
         return
     }
+    if (validert.api == 'POST /api/v1/flex/yrkesskade') {
+        res.status(200)
+        res.json({
+            saker: [
+                {
+                    kommunenr: '0301',
+                    saksblokk: 'A',
+                    saksnr: 1,
+                    sakstype: 'Yrkesskade',
+                    mottattdato: '2024-01-10',
+                    resultat: 'GODKJENT',
+                    resultattekst: 'Innvilget',
+                    vedtaksdato: '2024-02-01',
+                    skadeart: 'Bruddskade',
+                    diagnose: 'Testdiagnose',
+                    skadedato: '2024-01-02',
+                    kildetabell: 'Infotrygd',
+                    saksreferanse: 'ref',
+                },
+            ],
+        })
+        res.end()
+        return
+    }
     if (validert.api == 'POST /api/v1/flex/arbeidssokerregister') {
         res.status(200)
         res.json([{ startet: { tidspunkt: '2025-03-31T10:44:52Z' } }])
