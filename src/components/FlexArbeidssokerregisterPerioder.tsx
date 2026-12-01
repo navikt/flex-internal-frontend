@@ -1,87 +1,14 @@
 import React, { useState } from 'react'
 import { Alert, Button, Detail, Heading, Table, TextField } from '@navikt/ds-react'
 import { format } from 'date-fns'
-import { DatePicker, useDatepicker } from '@navikt/ds-react'
 
 import {
     PeriodebekreftelseResponse,
     useFlexArbeidssokerperioder,
     ArbeidssokerperiodeResponse,
 } from '../queryhooks/useFlexArbeidssokerperioder'
-import { useOppdaterArbeidssokerperiodeTomMutation } from '../queryhooks/useOppdaterArbeidssokerperiodeTom'
-import { useOppdaterArbeidssokerperiodeFomMutation } from '../queryhooks/useOppdaterArbeidssokerperiodeFom'
 import { useOppdaterArbeidssokerperiodeIdMutation } from '../queryhooks/useOppdaterArbeidssokerperiodeId'
-import { now, toDate } from '../utils/dato-utils'
-
-const EndreVedtaksperiodeFom: React.FC<{ periode: ArbeidssokerperiodeResponse }> = ({ periode }) => {
-    const { datepickerProps, inputProps, selectedDay } = useDatepicker({
-        defaultSelected: new Date(periode.vedtaksperiodeFom),
-    })
-    const formattertSelected = format(selectedDay ?? now(), 'yyyy-MM-dd')
-    const oppdaterFom = useOppdaterArbeidssokerperiodeFomMutation()
-
-    return (
-        <div className="mt-4 mb-4">
-            <DatePicker {...datepickerProps}>
-                <DatePicker.Input {...inputProps} label="Endre Vedtaksperiode fra" size="small" />
-            </DatePicker>
-            {formattertSelected !== periode.vedtaksperiodeFom && (
-                <Button
-                    className="mt-4"
-                    size="small"
-                    variant="primary"
-                    loading={oppdaterFom.isPending}
-                    onClick={() => {
-                        oppdaterFom.mutate({
-                            request: {
-                                id: periode.id,
-                                vedtaksperiodeFom: formattertSelected,
-                            },
-                            fnr: periode.fnr,
-                        })
-                    }}
-                >
-                    Lagre ny Vedtaksperiode fra
-                </Button>
-            )}
-        </div>
-    )
-}
-
-const EndreVedtaksperiodeTom: React.FC<{ periode: ArbeidssokerperiodeResponse }> = ({ periode }) => {
-    const { datepickerProps, inputProps, selectedDay } = useDatepicker({
-        defaultSelected: new Date(periode.vedtaksperiodeTom),
-    })
-    const formattertSelected = format(selectedDay ?? now(), 'yyyy-MM-dd')
-    const oppdaterTom = useOppdaterArbeidssokerperiodeTomMutation()
-
-    return (
-        <div className="mt-4 mb-4">
-            <DatePicker {...datepickerProps}>
-                <DatePicker.Input {...inputProps} label="Endre Vedtaksperiode til" size="small" />
-            </DatePicker>
-            {formattertSelected !== periode.vedtaksperiodeTom && (
-                <Button
-                    className="mt-4"
-                    size="small"
-                    variant="primary"
-                    loading={oppdaterTom.isPending}
-                    onClick={() => {
-                        oppdaterTom.mutate({
-                            request: {
-                                id: periode.id,
-                                vedtaksperiodeTom: formattertSelected,
-                            },
-                            fnr: periode.fnr,
-                        })
-                    }}
-                >
-                    Lagre ny Vedtaksperiode til
-                </Button>
-            )}
-        </div>
-    )
-}
+import { toDate } from '../utils/dato-utils'
 
 const EndreArbeidssokerperiodeId: React.FC<{ periode: ArbeidssokerperiodeResponse }> = ({ periode }) => {
     const [arbeidssokerperiodeId, setArbeidssokerperiodeId] = useState('')
@@ -244,8 +171,6 @@ const ArbeidssokerperioderTable: React.FC<ArbeidssokerperioderTableProps> = ({ f
                                 <Table.Row>
                                     <Table.DataCell colSpan={11}>
                                         <div className="flex flex-col ax-md:flex-row ax-md:gap-8">
-                                            <EndreVedtaksperiodeFom periode={periode} />
-                                            <EndreVedtaksperiodeTom periode={periode} />
                                             <EndreArbeidssokerperiodeId periode={periode} />
                                         </div>
                                         {periode.periodebekreftelser && periode.periodebekreftelser.length > 0 ? (

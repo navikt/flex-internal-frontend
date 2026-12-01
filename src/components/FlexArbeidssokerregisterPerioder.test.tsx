@@ -37,6 +37,8 @@ describe('ArbeidssokerperioderTable', () => {
         expect(screen.getByRole('cell', { name: 'registerperiode1' })).toBeInTheDocument()
 
         await bruker.click(screen.getByRole('button', { name: 'Vis' }))
+        expect(screen.queryByRole('textbox', { name: 'Endre Vedtaksperiode fra' })).not.toBeInTheDocument()
+        expect(screen.queryByRole('textbox', { name: 'Endre Vedtaksperiode til' })).not.toBeInTheDocument()
         const felt = screen.getByRole('textbox', { name: 'Endre Arbeidssøkerperiode ID' })
         await bruker.type(felt, 'registerperiode1')
 

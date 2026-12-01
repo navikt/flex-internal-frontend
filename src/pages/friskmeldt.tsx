@@ -7,6 +7,7 @@ import {
     DatePicker,
     Detail,
     Heading,
+    HStack,
     Modal,
     Radio,
     RadioGroup,
@@ -20,7 +21,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { initialProps } from '../initialprops/initialProps'
 import { useArbeidssoker, ArbeidssokerDetaljer } from '../queryhooks/useArbeidssoker'
 import { useSoknader } from '../queryhooks/useSoknader'
-import { FtaVedtak, useFtaVedtak } from '../queryhooks/useFtaVedtak'
+import { useFtaVedtak } from '../queryhooks/useFtaVedtak'
 import { useNyttFriskmeldtVedtak } from '../queryhooks/useNyttFriskmeldtVedtak'
 import { useUbehandledeFtaVedtak } from '../queryhooks/useUbehandledeFtaVedtak'
 import { useEndreStatusMutation } from '../queryhooks/useEndreFtaVedtakStatus'
@@ -28,11 +29,11 @@ import { formatterTimestamp } from '../utils/formatterDatoer'
 import ArbeidssokerperioderTable from '../components/FlexArbeidssokerregisterPerioder'
 import FnrSokefelt from '../components/FnrSokefelt'
 import { useFtaVedtakIgnorerArbeidssokerregister } from '../queryhooks/useFtaVedtakIgnorerArbeidssøkerregister'
-import { useEndreFtaVedtakTomMutation } from '../queryhooks/useEndreFtaVedtakTom'
-import { useEndreFtaVedtakFomMutation } from '../queryhooks/useEndreFtaVedtakFom'
 import { useDeleteFtaSoknadMutation } from '../queryhooks/useDeleteFtaSoknad'
-import { formaterDato, osloDate, toDatePaakrevd } from '../utils/dato-utils'
+import { formaterDato, osloDate } from '../utils/dato-utils'
 import { useValgtFnr } from '../utils/useValgtFnr'
+import { useFlexArbeidssokerperioder } from '../queryhooks/useFlexArbeidssokerperioder'
+import { EndreFriskmeldtPeriode } from '../components/EndreFriskmeldtPeriode'
 
 export function beregnUkerMellomDatoer(fom: Date | undefined, tom: Date | undefined): number | undefined {
     if (!fom || !tom) {
@@ -307,7 +308,7 @@ export const Soknader = ({ fnr }: { fnr: string }) => {
                 </Modal.Body>
                 <Modal.Footer>
                     <Button
-                        data-color="danger"
+                        data-color="accent"
                         variant="primary"
                         onClick={handleDelete}
                         loading={deleteSoknad.isPending}
@@ -323,76 +324,13 @@ export const Soknader = ({ fnr }: { fnr: string }) => {
     )
 }
 
-const EndreFomDato = ({ vedtak }: { vedtak: FtaVedtak }) => {
-    const { datepickerProps, inputProps, selectedDay } = useDatepicker({
-        defaultSelected: toDatePaakrevd(vedtak.fom, 'vedtak.fom'),
-    })
-    const formattertSelected = selectedDay ? formaterIsoDato(selectedDay) : vedtak.fom
-    const endreFom = useEndreFtaVedtakFomMutation()
-    return (
-        <div className="mt-8">
-            <DatePicker {...datepickerProps}>
-                <DatePicker.Input {...inputProps} label="Endre fom" size="small" />
-            </DatePicker>
-            {formattertSelected !== vedtak.fom && (
-                <Button
-                    className="mt-8"
-                    size="small"
-                    variant="primary"
-                    loading={endreFom.isPending}
-                    onClick={() => {
-                        endreFom.mutate({
-                            request: {
-                                id: vedtak.id,
-                                dato: formattertSelected,
-                            },
-                            fnr: vedtak.fnr,
-                        })
-                    }}
-                >
-                    Lagre ny fom
-                </Button>
-            )}
-        </div>
-    )
-}
-
-const EndreTomDato = ({ vedtak }: { vedtak: FtaVedtak }) => {
-    const { datepickerProps, inputProps, selectedDay } = useDatepicker({
-        defaultSelected: toDatePaakrevd(vedtak.tom, 'vedtak.tom'),
-    })
-    const formattertSelected = selectedDay ? formaterIsoDato(selectedDay) : vedtak.tom
-    const endreTom = useEndreFtaVedtakTomMutation()
-    return (
-        <div className="mt-8">
-            <DatePicker {...datepickerProps}>
-                <DatePicker.Input {...inputProps} label="Endre tom" size="small" />
-            </DatePicker>
-            {formattertSelected !== vedtak.tom && (
-                <Button
-                    className="mt-8"
-                    size="small"
-                    variant="primary"
-                    loading={endreTom.isPending}
-                    onClick={() => {
-                        endreTom.mutate({
-                            request: {
-                                id: vedtak.id,
-                                dato: formattertSelected,
-                            },
-                            fnr: vedtak.fnr,
-                        })
-                    }}
-                >
-                    Lagre ny tom
-                </Button>
-            )}
-        </div>
-    )
-}
-
-const FtaVedtakComp = ({ fnr }: { fnr: string }) => {
+export const FtaVedtakComp = ({ fnr }: { fnr: string }) => {
     const { data: vedtak, isLoading } = useFtaVedtak(fnr)
+    const {
+        data: arbeidssokerperioder,
+        isLoading: lasterPerioder,
+        isError: feilVedHentingAvPerioder,
+    } = useFlexArbeidssokerperioder(fnr)
     const nyttVedtak = useNyttFriskmeldtVedtak()
     const ref = useRef<HTMLDialogElement>(null)
     const {
@@ -438,8 +376,6 @@ const FtaVedtakComp = ({ fnr }: { fnr: string }) => {
                 <Table size="small" className="mb-8">
                     <Table.Header>
                         <Table.Row>
-                            <Table.HeaderCell></Table.HeaderCell>
-
                             <Table.HeaderCell>ID</Table.HeaderCell>
                             <Table.HeaderCell>Fom</Table.HeaderCell>
                             <Table.HeaderCell>Tom</Table.HeaderCell>
@@ -447,6 +383,7 @@ const FtaVedtakComp = ({ fnr }: { fnr: string }) => {
                             <Table.HeaderCell>Ignorer arbeidssøker</Table.HeaderCell>
                             <Table.HeaderCell>Opprettet</Table.HeaderCell>
                             <Table.HeaderCell>Avsluttet</Table.HeaderCell>
+                            <Table.HeaderCell>Handlinger</Table.HeaderCell>
                         </Table.Row>
                     </Table.Header>
                     <Table.Body>
@@ -471,101 +408,91 @@ const FtaVedtakComp = ({ fnr }: { fnr: string }) => {
                                 vedtak.behandletStatus == 'INGEN_ARBEIDSSOKERPERIODE' ||
                                 vedtak.behandletStatus == 'SISTE_ARBEIDSSOKERPERIODE_AVSLUTTET'
                             return (
-                                <Table.ExpandableRow
-                                    key={vedtak.id}
-                                    className={fargeFraStatus()}
-                                    content={
-                                        <div>
-                                            <div className="flex gap-8">
-                                                {vedtak.behandletStatus == 'OVERLAPP' && (
-                                                    <Button
-                                                        data-color="neutral"
-                                                        size="small"
-                                                        variant="secondary"
-                                                        onClick={() => {
-                                                            endreStatus.mutate({
-                                                                request: {
-                                                                    id: vedtak.id,
-                                                                    status: 'OVERLAPP_OK',
-                                                                },
-                                                                fnr: fnr,
-                                                            })
-                                                        }}
-                                                    >
-                                                        Marker ok
-                                                    </Button>
-                                                )}
-                                                {vedtak.behandletStatus == 'BEHANDLET' && (
-                                                    <Button
-                                                        data-color="neutral"
-                                                        size="small"
-                                                        variant="secondary"
-                                                        onClick={() => {
-                                                            endreStatus.mutate({
-                                                                request: {
-                                                                    id: vedtak.id,
-                                                                    status: 'NY',
-                                                                },
-                                                                fnr: fnr,
-                                                            })
-                                                        }}
-                                                    >
-                                                        Sett til NY og rebehandle
-                                                    </Button>
-                                                )}
-                                                {!vedtak.ignorerArbeidssokerregister && (
-                                                    <Button
-                                                        data-color="neutral"
-                                                        size="small"
-                                                        variant="secondary"
-                                                        onClick={() => {
-                                                            ignorerArbs.mutate({
-                                                                request: {
-                                                                    id: vedtak.id,
-                                                                    ignorerArbeidssokerregister: true,
-                                                                },
-                                                                fnr: fnr,
-                                                            })
-                                                        }}
-                                                    >
-                                                        Ignorer arbeidssøkerregister
-                                                    </Button>
-                                                )}
-                                                {rebehandle && (
-                                                    <Button
-                                                        data-color="neutral"
-                                                        size="small"
-                                                        variant="secondary"
-                                                        onClick={() => {
-                                                            endreStatus.mutate({
-                                                                request: {
-                                                                    id: vedtak.id,
-                                                                    status: 'NY',
-                                                                },
-                                                                fnr: fnr,
-                                                            })
-                                                        }}
-                                                    >
-                                                        Rebehandle
-                                                    </Button>
-                                                )}
-                                            </div>
-                                            <div className="flex gap-4">
-                                                <EndreFomDato vedtak={vedtak} />
-                                                <EndreTomDato vedtak={vedtak} />
-                                            </div>
-                                        </div>
-                                    }
-                                >
+                                <Table.Row key={vedtak.id} className={fargeFraStatus()}>
                                     <Table.DataCell>{vedtak.id}</Table.DataCell>
-                                    <Table.DataCell>{vedtak.fom}</Table.DataCell>{' '}
+                                    <Table.DataCell>{vedtak.fom}</Table.DataCell>
                                     <Table.DataCell>{vedtak.tom}</Table.DataCell>
                                     <Table.DataCell>{vedtak.behandletStatus}</Table.DataCell>
                                     <Table.DataCell>{vedtak.ignorerArbeidssokerregister && '✅'}</Table.DataCell>
                                     <Table.DataCell>{formatterTimestamp(vedtak.opprettet)}</Table.DataCell>
                                     <Table.DataCell>{formatterTimestamp(vedtak.avsluttetTidspunkt)}</Table.DataCell>
-                                    <Table.DataCell></Table.DataCell>
-                                </Table.ExpandableRow>
+                                    <Table.DataCell>
+                                        <HStack gap="space-8">
+                                            {vedtak.behandletStatus == 'OVERLAPP' && (
+                                                <Button
+                                                    data-color="accent"
+                                                    size="small"
+                                                    variant="secondary"
+                                                    onClick={() => {
+                                                        endreStatus.mutate({
+                                                            request: {
+                                                                id: vedtak.id,
+                                                                status: 'OVERLAPP_OK',
+                                                            },
+                                                            fnr: fnr,
+                                                        })
+                                                    }}
+                                                >
+                                                    Marker ok
+                                                </Button>
+                                            )}
+                                            {vedtak.behandletStatus == 'BEHANDLET' && (
+                                                <Button
+                                                    data-color="accent"
+                                                    size="small"
+                                                    variant="secondary"
+                                                    onClick={() => {
+                                                        endreStatus.mutate({
+                                                            request: {
+                                                                id: vedtak.id,
+                                                                status: 'NY',
+                                                            },
+                                                            fnr: fnr,
+                                                        })
+                                                    }}
+                                                >
+                                                    Sett til NY og rebehandle
+                                                </Button>
+                                            )}
+                                            {!vedtak.ignorerArbeidssokerregister && (
+                                                <Button
+                                                    data-color="accent"
+                                                    size="small"
+                                                    variant="secondary"
+                                                    onClick={() => {
+                                                        ignorerArbs.mutate({
+                                                            request: {
+                                                                id: vedtak.id,
+                                                                ignorerArbeidssokerregister: true,
+                                                            },
+                                                            fnr: fnr,
+                                                        })
+                                                    }}
+                                                >
+                                                    Ignorer arbeidssøkerregister
+                                                </Button>
+                                            )}
+                                            {rebehandle && (
+                                                <Button
+                                                    data-color="accent"
+                                                    size="small"
+                                                    variant="secondary"
+                                                    onClick={() => {
+                                                        endreStatus.mutate({
+                                                            request: {
+                                                                id: vedtak.id,
+                                                                status: 'NY',
+                                                            },
+                                                            fnr: fnr,
+                                                        })
+                                                    }}
+                                                >
+                                                    Rebehandle
+                                                </Button>
+                                            )}
+                                        </HStack>
+                                    </Table.DataCell>
+                                </Table.Row>
                             )
                         })}
                     </Table.Body>
@@ -573,7 +500,7 @@ const FtaVedtakComp = ({ fnr }: { fnr: string }) => {
             )}
             <div className="mb-8 flex gap-8">
                 <Button
-                    data-color="neutral"
+                    data-color="accent"
                     size="small"
                     variant="secondary"
                     onClick={() => {
@@ -583,6 +510,27 @@ const FtaVedtakComp = ({ fnr }: { fnr: string }) => {
                     Legg til vedtak
                 </Button>
             </div>
+            {vedtak.length > 0 && (
+                <VStack gap="space-16" marginBlock="space-0 space-32">
+                    <Heading level="2" size="small">
+                        Endre vedtaksperiode
+                    </Heading>
+                    {lasterPerioder && <BodyLong>Laster arbeidssøkerperioder...</BodyLong>}
+                    {feilVedHentingAvPerioder && (
+                        <Alert variant="error">Kunne ikke hente arbeidssøkerperioder for felles datooppdatering.</Alert>
+                    )}
+                    {!feilVedHentingAvPerioder &&
+                        arbeidssokerperioder &&
+                        vedtak.map((vedtak) => (
+                            <EndreFriskmeldtPeriode
+                                key={vedtak.id}
+                                fnr={fnr}
+                                vedtak={vedtak}
+                                perioder={arbeidssokerperioder.arbeidssokerperioder}
+                            />
+                        ))}
+                </VStack>
+            )}
             <Modal
                 ref={ref}
                 header={{
