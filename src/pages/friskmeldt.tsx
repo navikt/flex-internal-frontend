@@ -203,7 +203,7 @@ const FriskmeldtEnkeltPerson = ({ fnr }: { fnr: string }) => {
     )
 }
 
-const Soknader = ({ fnr }: { fnr: string }) => {
+export const Soknader = ({ fnr }: { fnr: string }) => {
     const { data: soknader, isLoading } = useSoknader(fnr, !!fnr && fnr.length == 11)
     const [selectedSoknad, setSelectedSoknad] = useState<string | null>(null)
     const [showDeleteModal, setShowDeleteModal] = useState(false)
@@ -272,6 +272,7 @@ const Soknader = ({ fnr }: { fnr: string }) => {
                         <Table.HeaderCell>ID</Table.HeaderCell>
                         <Table.HeaderCell>Fom</Table.HeaderCell>
                         <Table.HeaderCell>Tom</Table.HeaderCell>
+                        <Table.HeaderCell>Opprettet</Table.HeaderCell>
                         <Table.HeaderCell>Status</Table.HeaderCell>
                         <Table.HeaderCell>Slett</Table.HeaderCell>
                     </Table.Row>
@@ -280,10 +281,11 @@ const Soknader = ({ fnr }: { fnr: string }) => {
                     {friskmeldtsoknader.map((soknad) => (
                         <Table.Row key={soknad.id}>
                             <Table.DataCell>{soknad.id}</Table.DataCell>
-                            <Table.DataCell>
-                                {soknad.fom ? formaterDato(soknad.fom, 'yyyy-MM-dd') : ''}
-                            </Table.DataCell>{' '}
+                            <Table.DataCell>{soknad.fom ? formaterDato(soknad.fom, 'yyyy-MM-dd') : ''}</Table.DataCell>
                             <Table.DataCell>{soknad.tom ? formaterDato(soknad.tom, 'yyyy-MM-dd') : ''}</Table.DataCell>
+                            <Table.DataCell>
+                                {soknad.opprettetDato ? formaterDato(soknad.opprettetDato, 'yyyy-MM-dd HH:mm:ss') : ''}
+                            </Table.DataCell>
                             <Table.DataCell>{soknad.status}</Table.DataCell>
                             <Table.DataCell>
                                 {(soknad.status === 'NY' || soknad.status === 'FREMTIDIG') && (
