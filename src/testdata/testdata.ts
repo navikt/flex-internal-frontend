@@ -602,7 +602,7 @@ export async function mockApi(opts: BackendProxyOpts): Promise<void> {
                     vedtaksperiodeFom: '2024-06-01',
                     vedtaksperiodeTom: '2024-06-30',
                     opprettet: '2024-06-10T12:00:00.000Z',
-                    arbeidssokerperiodeId: 'ap1',
+                    arbeidssokerregisterperiodeId: 'ap1',
                     sendtPaaVegneAv: null,
                     avsluttetMottatt: null,
                     avsluttetTidspunkt: null,
