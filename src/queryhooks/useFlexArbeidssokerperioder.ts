@@ -13,7 +13,7 @@ export interface ArbeidssokerperiodeResponse {
     vedtaksperiodeFom: string // ISO-formatert dato (YYYY-MM-DD)
     vedtaksperiodeTom: string // ISO-formatert dato (YYYY-MM-DD)
     opprettet: string // ISO-formatert dato/tid (f.eks. ISO 8601)
-    arbeidssokerperiodeId?: string
+    arbeidssokerregisterperiodeId?: string
     sendtPaaVegneAv?: string
     avsluttetMottatt?: string
     avsluttetTidspunkt?: string

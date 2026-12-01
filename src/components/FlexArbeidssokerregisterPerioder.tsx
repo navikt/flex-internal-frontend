@@ -86,7 +86,8 @@ const EndreVedtaksperiodeTom: React.FC<{ periode: ArbeidssokerperiodeResponse }>
 const EndreArbeidssokerperiodeId: React.FC<{ periode: ArbeidssokerperiodeResponse }> = ({ periode }) => {
     const [arbeidssokerperiodeId, setArbeidssokerperiodeId] = useState('')
     const oppdaterArbeidssokerperiodeId = useOppdaterArbeidssokerperiodeIdMutation()
-    const erEndret = arbeidssokerperiodeId.trim() !== '' && arbeidssokerperiodeId !== periode.arbeidssokerperiodeId
+    const erEndret =
+        arbeidssokerperiodeId.trim() !== '' && arbeidssokerperiodeId !== periode.arbeidssokerregisterperiodeId
 
     return (
         <div className="mt-4 mb-4">
@@ -228,7 +229,7 @@ const ArbeidssokerperioderTable: React.FC<ArbeidssokerperioderTableProps> = ({ f
                                 <Table.DataCell>{periode.vedtaksperiodeId}</Table.DataCell>
                                 <Table.DataCell>{periode.vedtaksperiodeFom}</Table.DataCell>
                                 <Table.DataCell>{periode.vedtaksperiodeTom}</Table.DataCell>
-                                <Table.DataCell>{periode.arbeidssokerperiodeId}</Table.DataCell>
+                                <Table.DataCell>{periode.arbeidssokerregisterperiodeId}</Table.DataCell>
                                 <Table.DataCell>{format(toDate(periode.opprettet), 'dd.MM.yyyy HH:mm')}</Table.DataCell>
                                 <Table.DataCell>
                                     {periode.avsluttetTidspunkt &&
