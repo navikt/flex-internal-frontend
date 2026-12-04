@@ -80,13 +80,13 @@ const renderVerdi = (
     }
 
     if (erObjekt(verdi)) {
-        const nøkler = Object.entries(verdi)
-        if (nøkler.length === 0) return '{}'
+        const nokler = Object.entries(verdi)
+        if (nokler.length === 0) return '{}'
 
         return (
             <div className="ml-3">
-                {nøkler.map(([nøkkel, nestetVerdi]) => {
-                    const nestetSti = sti ? `${sti}.${nøkkel}` : nøkkel
+                {nokler.map(([nokkel, nestetVerdi]) => {
+                    const nestetSti = sti ? `${sti}.${nokkel}` : nokkel
                     const bladverdi = erBladverdi(nestetVerdi)
 
                     return (
@@ -100,14 +100,14 @@ const renderVerdi = (
                                     markerHeleRad
                                     barn={
                                         <>
-                                            <span className="font-semibold">{nøkkel}:</span>{' '}
+                                            <span className="font-semibold">{nokkel}:</span>{' '}
                                             {renderVerdi(nestetVerdi, filter, setFilter, nestetSti)}
                                         </>
                                     }
                                 />
                             ) : (
                                 <div className="flex items-center gap-1">
-                                    <span className="font-semibold">{nøkkel}:</span>
+                                    <span className="font-semibold">{nokkel}:</span>
                                 </div>
                             )}
                             {!bladverdi && renderVerdi(nestetVerdi, filter, setFilter, nestetSti)}
@@ -121,22 +121,22 @@ const renderVerdi = (
     return <span>{formaterVerdi(verdi)}</span>
 }
 
-const renderRotnivå = (
+const renderRotnivaa = (
     objekt: object,
     filter: Filter[],
     setFilter: React.Dispatch<React.SetStateAction<Filter[]>>,
 ): React.ReactNode => {
-    const nøkler = Object.entries(objekt)
+    const nokler = Object.entries(objekt)
     return (
         <div className="divide-y divide-gray-100">
-            {nøkler.map(([nøkkel, verdi]) => {
-                const sti = nøkkel
+            {nokler.map(([nokkel, verdi]) => {
+                const sti = nokkel
                 const bladverdi = erBladverdi(verdi)
 
                 return (
-                    <div key={nøkkel} className="py-0.5">
+                    <div key={nokkel} className="py-0.5">
                         <div className="flex min-w-0 items-baseline gap-1.5 text-ax-medium">
-                            <span className="shrink-0 font-semibold text-gray-500">{nøkkel}:</span>
+                            <span className="shrink-0 font-semibold text-gray-500">{nokkel}:</span>
                             {bladverdi && (
                                 <FilterFelt
                                     prop={sti}
@@ -159,11 +159,11 @@ const renderRotnivå = (
 }
 
 export const Detaljer = ({
-    objekt,
-    filter,
+    soknadData,
+    aktivFilter,
     setFilter,
 }: {
-    objekt: object
-    filter: Filter[]
+    soknadData: object
+    aktivFilter: Filter[]
     setFilter: React.Dispatch<React.SetStateAction<Filter[]>>
-}) => <Fragment>{renderRotnivå(objekt, filter, setFilter)}</Fragment>
+}) => <Fragment>{renderRotnivaa(soknadData, aktivFilter, setFilter)}</Fragment>

@@ -8,14 +8,16 @@ import { filtrerPaFilter } from '../../utils/filterlogikk'
 import gruppertOgFiltrert from '../../utils/gruppering'
 import { hentDatospenn, validerSykmeldingsDatoer } from '../../utils/sykmeldingValidering'
 import { beregnAktivTidsvindu, erPeriodeInnenforTidsvindu } from '../../utils/tidslinjeUtils'
-import type { DrawerInnhold } from '../DetaljerDrawer'
-import { lagSammenlignDrawerInnhold } from '../DetaljerDrawer'
+import { PanelInnhold } from '../InfoPanel/komponentTyper'
+import { lagSammenlignPanelInnhold } from '../InfoPanel/panelInnhold'
 import type { Filter } from '../Filter'
 import {
     grupperSykmeldingerPaArbeidsgiver,
     perioderMedDatoer,
     sorterPerioder,
 } from '../sykmelding/sykmeldingTidslinjeUtils'
+
+import {InfoPanelPlassering} from '../InfoPanel/komponentTyper'
 
 export interface SammenlignElement {
     kildeId: string
@@ -61,13 +63,14 @@ export const useTidslinjeKombinert = (
     soknader: Soknad[],
     klipp: KlippetSykepengesoknadRecord[],
 ) => {
+
     const [filter, setFilter] = useState<Filter[]>([])
     const [visningsFraDato, setVisningsFraDato] = useState<Date | null>(null)
     const [visningstilDato, setVisningstilDato] = useState<Date | null>(null)
     const [aktivPeriodeId, setAktivPeriodeId] = useState<string | null>(null)
     const [aktivDrawerKildeId, setAktivDrawerKildeId] = useState<string | null>(null)
-    const [drawerInnhold, setDrawerInnhold] = useState<DrawerInnhold | null>(null)
-    const [drawerPlassering, setDrawerPlassering] = useState<'bunn' | 'hoyre'>('hoyre')
+    const [PanelInnhold, setPanelInnhold] = useState<PanelInnhold | null>(null)
+    const [infoVinduPlassering, setInfoVinduPlassering] = useState<InfoPanelPlassering>(InfoPanelPlassering.VERTIKAL)
     const [sammenlignModus, setSammenlignModus] = useState(false)
     const [sammenlignValgte, setSammenlignValgte] = useState<SammenlignElement[]>([])
 
@@ -139,22 +142,22 @@ export const useTidslinjeKombinert = (
         : filtrerteSoknaderAntall
 
     const handlePeriodeValgt = useCallback(
-        (periodeId: string | null, kildeId: string | null, drawer: DrawerInnhold | null) => {
+        (periodeId: string | null, kildeId: string | null, drawer: PanelInnhold | null) => {
             setAktivPeriodeId(periodeId)
             setAktivDrawerKildeId(kildeId)
-            setDrawerInnhold(drawer)
+            setPanelInnhold(drawer)
         },
         [],
     )
 
-    const handleDrawerValgt = useCallback((kildeId: string | null, drawer: DrawerInnhold | null) => {
+    const handleDrawerValgt = useCallback((kildeId: string | null, drawer: PanelInnhold | null) => {
         setAktivDrawerKildeId(kildeId)
-        setDrawerInnhold(drawer)
+        setPanelInnhold(drawer)
     }, [])
 
     const handleLukkDrawer = useCallback(() => {
         setAktivDrawerKildeId(null)
-        setDrawerInnhold(null)
+        setPanelInnhold(null)
     }, [])
 
     const handleSammenlignValgt = useCallback((element: SammenlignElement) => {
@@ -162,13 +165,13 @@ export const useTidslinjeKombinert = (
             const erAlleredeValgt = gjeldende.some((e) => e.kildeId === element.kildeId)
             if (erAlleredeValgt) {
                 const nyListe = gjeldende.filter((e) => e.kildeId !== element.kildeId)
-                setDrawerInnhold(null)
+                setPanelInnhold(null)
                 return nyListe
             }
             if (gjeldende.length >= 2) {
                 const nyListe = [gjeldende[1], element]
-                setDrawerInnhold(
-                    lagSammenlignDrawerInnhold(
+                setPanelInnhold(
+                    lagSammenlignPanelInnhold(
                         nyListe[0].objekt,
                         nyListe[0].tittel,
                         nyListe[1].objekt,
@@ -179,8 +182,8 @@ export const useTidslinjeKombinert = (
             }
             const nyListe = [...gjeldende, element]
             if (nyListe.length === 2) {
-                setDrawerInnhold(
-                    lagSammenlignDrawerInnhold(
+                setPanelInnhold(
+                    lagSammenlignPanelInnhold(
                         nyListe[0].objekt,
                         nyListe[0].tittel,
                         nyListe[1].objekt,
@@ -195,7 +198,7 @@ export const useTidslinjeKombinert = (
     const handleAvsluttSammenlign = useCallback(() => {
         setSammenlignModus(false)
         setSammenlignValgte([])
-        setDrawerInnhold(null)
+        setPanelInnhold(null)
     }, [])
 
     const handleStartSammenlign = useCallback(() => {
@@ -204,7 +207,7 @@ export const useTidslinjeKombinert = (
 
     const handleLukkSammenlignDrawer = useCallback(() => {
         setSammenlignValgte([])
-        setDrawerInnhold(null)
+        setPanelInnhold(null)
         // sammenlignModus forblir true — brukeren kan velge nye elementer
     }, [])
 
@@ -223,9 +226,9 @@ export const useTidslinjeKombinert = (
         setVisningstilDato,
         aktivPeriodeId,
         aktivDrawerKildeId,
-        drawerInnhold,
-        drawerPlassering,
-        setDrawerPlassering,
+        drawerInnhold: PanelInnhold,
+        drawerPlassering: infoVinduPlassering,
+        setDrawerPlassering: setInfoVinduPlassering,
         sykmeldingerGruppertPaArbeidsgiver,
         soknaderGruppert,
         aktivTidsvindu,

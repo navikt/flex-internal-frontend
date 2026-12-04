@@ -24,8 +24,8 @@ function periodeTekst(fom: string | undefined, tom: string | undefined): string 
     return `${datoTekst(fom)}–${datoTekst(tom)}`
 }
 
-function beløpTekst(beløp: number | null | undefined): string {
-    return beløp == null ? '–' : `${kroneformat.format(beløp)} kr`
+function belopTekst(belop: number | null | undefined): string {
+    return belop == null ? '–' : `${kroneformat.format(belop)} kr`
 }
 
 function DagRader({ dager }: { dager: readonly Utbetalingsdag[] }) {
@@ -53,8 +53,8 @@ function DagRader({ dager }: { dager: readonly Utbetalingsdag[] }) {
                         <Table.Row key={`${dag.dato}-${indeks}`}>
                             <Table.HeaderCell scope="row">{datoTekst(dag.dato)}</Table.HeaderCell>
                             <Table.DataCell>{dag.type}</Table.DataCell>
-                            <Table.DataCell align="right">{beløpTekst(dag.beløpTilArbeidsgiver)}</Table.DataCell>
-                            <Table.DataCell align="right">{beløpTekst(dag.beløpTilSykmeldt)}</Table.DataCell>
+                            <Table.DataCell align="right">{belopTekst(dag.belopTilArbeidsgiver)}</Table.DataCell>
+                            <Table.DataCell align="right">{belopTekst(dag.belopTilSykmeldt)}</Table.DataCell>
                             <Table.DataCell align="right">
                                 {dag.sykdomsgrad == null ? '–' : `${dag.sykdomsgrad} %`}
                             </Table.DataCell>
@@ -87,10 +87,10 @@ export function VedtakOppsummering({ vedtak }: { vedtak: RSVedtakWrapper }) {
                 )}
                 {utbetaling.utbetalingType && <BodyShort>Utbetalingstype: {utbetaling.utbetalingType}</BodyShort>}
                 {vedtak.sykepengebelopSykmeldt != null && (
-                    <BodyShort>Til sykmeldt i vedtaket: {beløpTekst(vedtak.sykepengebelopSykmeldt)}</BodyShort>
+                    <BodyShort>Til sykmeldt i vedtaket: {belopTekst(vedtak.sykepengebelopSykmeldt)}</BodyShort>
                 )}
                 {vedtak.sykepengebelopArbeidsgiver != null && (
-                    <BodyShort>Til arbeidsgiver i vedtaket: {beløpTekst(vedtak.sykepengebelopArbeidsgiver)}</BodyShort>
+                    <BodyShort>Til arbeidsgiver i vedtaket: {belopTekst(vedtak.sykepengebelopArbeidsgiver)}</BodyShort>
                 )}
                 <BodyShort>
                     {dager === undefined || dager === null
@@ -109,7 +109,7 @@ export function VedtakOppsummering({ vedtak }: { vedtak: RSVedtakWrapper }) {
                 </ReadMore>
             )}
             <ReadMore header="Alle vedtaksdata">
-                <Detaljer objekt={vedtak} filter={filter} setFilter={setFilter} />
+                <Detaljer soknadData={vedtak} aktivFilter={filter} setFilter={setFilter} />
             </ReadMore>
         </div>
     )
