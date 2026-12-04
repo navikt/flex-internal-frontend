@@ -59,7 +59,7 @@ export const EndreFriskmeldtPeriode = ({ fnr, vedtak, perioder }: Props) => {
                 </Heading>
                 <BodyShort>Oppdaterer fom og tom i både sykepengesoknad-backend og arbeidssøkerperioden.</BodyShort>
                 {vedtak.behandletStatus !== 'BEHANDLET' && (
-                    <Alert variant="info">Datoene kan bare endres vedtak som er behandlet.</Alert>
+                    <Alert variant="info">Datoene kan bare endres for vedtak som har status BEHANDLET.</Alert>
                 )}
                 {!periode && (
                     <Alert variant="warning">
