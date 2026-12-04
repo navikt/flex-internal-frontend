@@ -4,15 +4,147 @@ import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { beregnUkerMellomDatoer, FtaVedtakComp, Soknader } from '../../pages/friskmeldt'
+import FriskmeldtPage, { beregnUkerMellomDatoer, FtaVedtakComp, Soknader } from '../../pages/friskmeldt'
 import { FtaVedtak } from '../../queryhooks/useFtaVedtak'
 import { Soknad } from '../../queryhooks/useSoknader'
+import { ValgtFnrProvider } from '../../utils/useValgtFnr'
 
 afterEach(() => {
     vi.unstubAllGlobals()
 })
 
 describe('friskmeldt', () => {
+    describe('Søk på vedtaksid', () => {
+        const fnr = '11111111111'
+        const internId = '12345678-1234-1234-1234-123456789012'
+        const vedtakUuid = 'abcdef12-1234-1234-1234-123456789012'
+
+        function visSide(fnrs = [fnr]) {
+            const queryClient = new QueryClient({
+                defaultOptions: { queries: { retry: false, staleTime: Infinity } },
+            })
+            queryClient.setQueryData(['ubehandlede-fta-vedtak'], [])
+            for (const ident of fnrs) {
+                queryClient.setQueryData(['fta-vedtak-for-person', ident], [])
+                queryClient.setQueryData(['arbeidssoker', ident], [])
+                queryClient.setQueryData(['arbeidssokerperioder', ident], { arbeidssokerperioder: [] })
+                queryClient.setQueryData(['soknad', ident], {
+                    sykepengesoknadListe: [],
+                    klippetSykepengesoknadRecord: [],
+                })
+            }
+            render(
+                createElement(
+                    QueryClientProvider,
+                    { client: queryClient },
+                    createElement(ValgtFnrProvider, null, createElement(FriskmeldtPage)),
+                ),
+            )
+        }
+
+        it.each([internId, vedtakUuid])('åpner personen fra vedtaksid %s og lar brukeren søke igjen', async (id) => {
+            const bruker = userEvent.setup()
+            const hentVedtak = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ fnr }))
+            vi.stubGlobal('fetch', hentVedtak)
+            visSide()
+
+            await bruker.type(screen.getByRole('searchbox', { name: 'Vedtaks-ID' }), ` ${id.toUpperCase()} {enter}`)
+
+            expect(await screen.findByRole('heading', { name: `Friskmeldt ${fnr}` })).toBeVisible()
+            expect(hentVedtak).toHaveBeenCalledWith(
+                `/api/sykepengesoknad-backend/api/v1/flex/fta-vedtak/${id}`,
+                expect.objectContaining({ method: 'GET', headers: { 'x-request-id': expect.any(String) } }),
+            )
+            await waitFor(() => expect(screen.getByRole('searchbox', { name: 'Fødselsnummer' })).toHaveValue(fnr))
+            expect(screen.getByRole('searchbox', { name: 'Vedtaks-ID' })).toBeVisible()
+
+            await bruker.click(screen.getByRole('button', { name: 'Tilbake' }))
+            expect(screen.queryByRole('heading', { name: `Friskmeldt ${fnr}` })).not.toBeInTheDocument()
+            await bruker.type(screen.getByRole('searchbox', { name: 'Vedtaks-ID' }), `${id}{enter}`)
+            expect(await screen.findByRole('heading', { name: `Friskmeldt ${fnr}` })).toBeVisible()
+        })
+
+        it('avviser ugyldig ID uten å gjøre et oppslag', async () => {
+            const bruker = userEvent.setup()
+            const hentVedtak = vi.fn<typeof fetch>()
+            vi.stubGlobal('fetch', hentVedtak)
+            visSide()
+
+            await bruker.type(screen.getByRole('searchbox', { name: 'Vedtaks-ID' }), 'ugyldig{enter}')
+
+            expect(screen.getByText('ID må være en UUID på 36 tegn')).toBeVisible()
+            expect(hentVedtak).not.toHaveBeenCalled()
+        })
+
+        it('viser ikke-funnet-melding først når backend har svart med 404', async () => {
+            const bruker = userEvent.setup()
+            const svar = Promise.withResolvers<Response>()
+            vi.stubGlobal('fetch', vi.fn<typeof fetch>().mockReturnValue(svar.promise))
+            visSide()
+
+            await bruker.type(screen.getByRole('searchbox', { name: 'Vedtaks-ID' }), `${internId}{enter}`)
+            expect(screen.queryByText('Fant ikke vedtak for oppgitt ID')).not.toBeInTheDocument()
+
+            await act(async () => svar.resolve(new Response(null, { status: 404 })))
+
+            expect(await screen.findByRole('alert')).toHaveTextContent('Fant ikke vedtak for oppgitt ID')
+            expect(screen.getByRole('searchbox', { name: 'Fødselsnummer' })).toHaveValue('')
+        })
+
+        it.each([403, 500])('skiller HTTP %s fra manglende vedtak og lar brukeren prøve igjen', async (status) => {
+            const bruker = userEvent.setup()
+            const hentVedtak = vi
+                .fn<typeof fetch>()
+                .mockResolvedValueOnce(new Response(null, { status }))
+                .mockResolvedValueOnce(Response.json({ fnr }))
+            vi.stubGlobal('fetch', hentVedtak)
+            visSide()
+
+            await bruker.type(screen.getByRole('searchbox', { name: 'Vedtaks-ID' }), `${internId}{enter}`)
+            expect(await screen.findByRole('alert')).toHaveTextContent('Kunne ikke hente vedtak. Prøv igjen.')
+            expect(screen.queryByText('Fant ikke vedtak for oppgitt ID')).not.toBeInTheDocument()
+
+            await bruker.type(screen.getByRole('searchbox', { name: 'Vedtaks-ID' }), '{enter}')
+            expect(await screen.findByRole('heading', { name: `Friskmeldt ${fnr}` })).toBeVisible()
+            expect(hentVedtak).toHaveBeenCalledTimes(2)
+        })
+
+        it('åpner ikke personen fra et oppslag som er avbrutt ved å tømme søkefeltet', async () => {
+            const bruker = userEvent.setup()
+            const svar = Promise.withResolvers<Response>()
+            vi.stubGlobal('fetch', vi.fn<typeof fetch>().mockReturnValue(svar.promise))
+            visSide()
+            const felt = screen.getByRole('searchbox', { name: 'Vedtaks-ID' })
+
+            await bruker.type(felt, `${internId}{enter}`)
+            await bruker.clear(felt)
+            await act(async () => svar.resolve(Response.json({ fnr })))
+
+            expect(screen.queryByRole('heading', { name: `Friskmeldt ${fnr}` })).not.toBeInTheDocument()
+            expect(screen.getByRole('searchbox', { name: 'Fødselsnummer' })).toHaveValue('')
+        })
+
+        it('lar ikke et sent vedtakssvar overstyre et nyere fnr-søk når en person allerede er valgt', async () => {
+            const bruker = userEvent.setup()
+            const annetFnr = '22222222222'
+            const svar = Promise.withResolvers<Response>()
+            vi.stubGlobal('fetch', vi.fn<typeof fetch>().mockReturnValue(svar.promise))
+            visSide([fnr, annetFnr])
+
+            await bruker.type(screen.getByRole('searchbox', { name: 'Fødselsnummer' }), `${fnr}{enter}`)
+            expect(await screen.findByRole('heading', { name: `Friskmeldt ${fnr}` })).toBeVisible()
+            await bruker.type(screen.getByRole('searchbox', { name: 'Vedtaks-ID' }), `${internId}{enter}`)
+
+            const fnrFelt = screen.getByRole('searchbox', { name: 'Fødselsnummer' })
+            await bruker.clear(fnrFelt)
+            await bruker.type(fnrFelt, `${annetFnr}{enter}`)
+            expect(await screen.findByRole('heading', { name: `Friskmeldt ${annetFnr}` })).toBeVisible()
+            await act(async () => svar.resolve(Response.json({ fnr })))
+
+            expect(screen.getByRole('heading', { name: `Friskmeldt ${annetFnr}` })).toBeVisible()
+        })
+    })
+
     describe('Vedtak', () => {
         it.each(['Sett til NY og rebehandle', 'Ignorer arbeidssøkerregister'])(
             'lukker suksessmeldingen når handlingen "%s" starter',

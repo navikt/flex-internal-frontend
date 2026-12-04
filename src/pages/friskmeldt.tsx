@@ -28,6 +28,7 @@ import { useEndreStatusMutation } from '../queryhooks/useEndreFtaVedtakStatus'
 import { formatterTimestamp } from '../utils/formatterDatoer'
 import ArbeidssokerperioderTable from '../components/FlexArbeidssokerregisterPerioder'
 import FnrSokefelt from '../components/FnrSokefelt'
+import FtaVedtakSokefelt from '../components/FtaVedtakSokefelt'
 import { useFtaVedtakIgnorerArbeidssokerregister } from '../queryhooks/useFtaVedtakIgnorerArbeidssøkerregister'
 import { useDeleteFtaSoknadMutation } from '../queryhooks/useDeleteFtaSoknad'
 import { formaterDato, osloDate } from '../utils/dato-utils'
@@ -67,10 +68,17 @@ const FriskmeldtPage = () => {
         return () => window.removeEventListener('popstate', onPopState)
     }, [fnr, nullstillFnr])
 
+    const sokefelt = (
+        <HStack align="start" gap="space-4" wrap>
+            <FnrSokefelt description="11 siffer" />
+            <FtaVedtakSokefelt key={fnr} />
+        </HStack>
+    )
+
     if (!fnr) {
         return (
             <>
-                <FnrSokefelt />
+                {sokefelt}
                 {ubehandlede && ubehandlede.length > 0 && (
                     <Table>
                         <Table.Header>
@@ -113,7 +121,7 @@ const FriskmeldtPage = () => {
 
     return (
         <VStack gap="space-16">
-            <FnrSokefelt />
+            {sokefelt}
             <Button
                 size="small"
                 variant="secondary"
