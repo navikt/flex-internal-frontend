@@ -3,10 +3,11 @@ import { EarthIcon } from '@navikt/aksel-icons'
 import { Timeline } from '@navikt/ds-react'
 
 import { ArbeidsgiverGruppering } from '../../utils/gruppering'
-import { lagOppholdUtlandSoknadDrawerInnhold, type DrawerInnhold } from '../DetaljerDrawer'
+import { lagOppholdUtlandPanelInnhold } from '../InfoPanel/panelInnhold'
+import { PanelInnhold } from '../InfoPanel/komponentTyper'
 import ViktigeFeltForSoknad from '../periodeinfo/ViktigeFeltForSoknad'
 
-export type OnDrawerValgt = (kildeId: string | null, drawer: DrawerInnhold | null) => void
+export type OnDrawerValgt = (kildeId: string | null, drawer: PanelInnhold | null) => void
 
 interface Props {
     soknaderGruppert: Map<string, ArbeidsgiverGruppering>
@@ -36,10 +37,7 @@ export const lagOppholdUtlandPins = ({
                         } else {
                             onDrawerValgt(
                                 kildeId,
-                                lagOppholdUtlandSoknadDrawerInnhold(
-                                    sok.soknad,
-                                    <ViktigeFeltForSoknad soknad={sok.soknad} />,
-                                ),
+                                lagOppholdUtlandPanelInnhold(sok.soknad, <ViktigeFeltForSoknad soknad={sok.soknad} />),
                             )
                         }
                     }}
@@ -52,7 +50,7 @@ export const lagOppholdUtlandPins = ({
                             } else {
                                 onDrawerValgt(
                                     kildeId,
-                                    lagOppholdUtlandSoknadDrawerInnhold(
+                                    lagOppholdUtlandPanelInnhold(
                                         sok.soknad,
                                         <ViktigeFeltForSoknad soknad={sok.soknad} />,
                                     ),

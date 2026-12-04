@@ -10,7 +10,7 @@ import { erPeriodeInnenforTidsvindu } from '../../utils/tidslinjeUtils'
 import { ikonParForSoknad, ikonerForSoknad, klippIkon } from '../../utils/tidslinjeIkonUtils'
 import { sorterSoknadGrupperEtterSignaturDato } from '../../utils/kombinertTidslinjeSortering'
 import { arbeidsgiverLabelForSoknader } from '../../utils/soknadArbeidsgiverLabel'
-import { lagKlippetSoknadDrawerInnhold, lagSoknadDrawerInnhold } from '../DetaljerDrawer'
+import { lagKlippetSoknadPanelInnhold, lagSoknadPanelInnhold } from '../InfoPanel/panelInnhold'
 import ViktigeFeltForSoknad from '../periodeinfo/ViktigeFeltForSoknad'
 
 import type { SammenlignElement } from './useTidslinjeKombinert'
@@ -56,7 +56,7 @@ const lagKlippPeriodeMedElement = (
                     if (aktivDrawerKildeId === kildeId) {
                         onPeriodeValgt(null, null, null)
                     } else {
-                        onPeriodeValgt(sykmeldingId, kildeId, lagKlippetSoknadDrawerInnhold(k))
+                        onPeriodeValgt(sykmeldingId, kildeId, lagKlippetSoknadPanelInnhold(k))
                     }
                 }}
             />
@@ -199,7 +199,7 @@ export const lagSoknadRader = ({
                                                 onPeriodeValgt(
                                                     sykmeldingId,
                                                     kildeId,
-                                                    lagSoknadDrawerInnhold(
+                                                    lagSoknadPanelInnhold(
                                                         sok.soknad,
                                                         <ViktigeFeltForSoknad soknad={sok.soknad} />,
                                                         ikonParForSoknad(sok.soknad),

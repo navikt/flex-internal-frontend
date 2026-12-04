@@ -3,7 +3,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
-import DetaljerDrawer, { lagSoknadDrawerInnhold, lagSykmeldingDrawerInnhold } from './DetaljerDrawer'
+import InfoPanel from './InfoPanel/InfoPanel'
+import { lagSoknadPanelInnhold, lagSykmeldingPanelInnhold } from './InfoPanel/panelInnhold'
+import { InfoPanelPlassering } from './InfoPanel/komponentTyper'
 
 const mockRefetch = vi.fn()
 const mockUseVedtakForSoknad = vi.fn()
@@ -20,7 +22,7 @@ vi.mock('../utils/useValgtFnr', () => ({
     useValgtFnr: () => ({ fnr: '12345678901' }),
 }))
 
-describe('DetaljerDrawer vedtaksoppslag', () => {
+describe('InfoPanel vedtaksoppslag', () => {
     beforeEach(() => {
         vi.clearAllMocks()
         mockUseVedtakForSoknad.mockReturnValue({
@@ -36,12 +38,12 @@ describe('DetaljerDrawer vedtaksoppslag', () => {
         const setPlassering = vi.fn()
 
         const { rerender } = render(
-            <DetaljerDrawer
-                innhold={lagSoknadDrawerInnhold({ id: '11111111-1111-1111-1111-111111111111' }, <div>Periode</div>)}
+            <InfoPanel
+                innhold={lagSoknadPanelInnhold({ id: '11111111-1111-1111-1111-111111111111' }, <div>Periode</div>)}
                 filter={[]}
                 setFilter={setFilter}
                 onLukk={vi.fn()}
-                plassering="hoyre"
+                plassering={InfoPanelPlassering.HORISONTAL}
                 setPlassering={setPlassering}
             />,
         )
@@ -49,12 +51,12 @@ describe('DetaljerDrawer vedtaksoppslag', () => {
         expect(screen.getByRole('button', { name: 'Hent vedtak' })).toBeInTheDocument()
 
         rerender(
-            <DetaljerDrawer
-                innhold={lagSykmeldingDrawerInnhold({ id: 'sykmelding-1' }, <div>Periode</div>)}
+            <InfoPanel
+                innhold={lagSykmeldingPanelInnhold({ id: 'sykmelding-1' }, <div>Periode</div>)}
                 filter={[]}
                 setFilter={setFilter}
                 onLukk={vi.fn()}
-                plassering="hoyre"
+                plassering={InfoPanelPlassering.HORISONTAL}
                 setPlassering={setPlassering}
             />,
         )
@@ -64,12 +66,12 @@ describe('DetaljerDrawer vedtaksoppslag', () => {
 
     it('klikk på knapp kaller refetch', async () => {
         render(
-            <DetaljerDrawer
-                innhold={lagSoknadDrawerInnhold({ id: '11111111-1111-1111-1111-111111111111' }, <div>Periode</div>)}
+            <InfoPanel
+                innhold={lagSoknadPanelInnhold({ id: '11111111-1111-1111-1111-111111111111' }, <div>Periode</div>)}
                 filter={[]}
                 setFilter={vi.fn()}
                 onLukk={vi.fn()}
-                plassering="hoyre"
+                plassering={InfoPanelPlassering.HORISONTAL}
                 setPlassering={vi.fn()}
             />,
         )
@@ -87,12 +89,12 @@ describe('DetaljerDrawer vedtaksoppslag', () => {
         })
 
         render(
-            <DetaljerDrawer
-                innhold={lagSoknadDrawerInnhold({ id: '11111111-1111-1111-1111-111111111111' }, <div>Periode</div>)}
+            <InfoPanel
+                innhold={lagSoknadPanelInnhold({ id: '11111111-1111-1111-1111-111111111111' }, <div>Periode</div>)}
                 filter={[]}
                 setFilter={vi.fn()}
                 onLukk={vi.fn()}
-                plassering="hoyre"
+                plassering={InfoPanelPlassering.HORISONTAL}
                 setPlassering={vi.fn()}
             />,
         )
@@ -102,12 +104,12 @@ describe('DetaljerDrawer vedtaksoppslag', () => {
 
     it('viser tomtilstand og feiltilstand', () => {
         const { rerender } = render(
-            <DetaljerDrawer
-                innhold={lagSoknadDrawerInnhold({ id: '11111111-1111-1111-1111-111111111111' }, <div>Periode</div>)}
+            <InfoPanel
+                innhold={lagSoknadPanelInnhold({ id: '11111111-1111-1111-1111-111111111111' }, <div>Periode</div>)}
                 filter={[]}
                 setFilter={vi.fn()}
                 onLukk={vi.fn()}
-                plassering="hoyre"
+                plassering={InfoPanelPlassering.HORISONTAL}
                 setPlassering={vi.fn()}
             />,
         )
@@ -120,12 +122,12 @@ describe('DetaljerDrawer vedtaksoppslag', () => {
         })
 
         rerender(
-            <DetaljerDrawer
-                innhold={lagSoknadDrawerInnhold({ id: '11111111-1111-1111-1111-111111111111' }, <div>Periode</div>)}
+            <InfoPanel
+                innhold={lagSoknadPanelInnhold({ id: '11111111-1111-1111-1111-111111111111' }, <div>Periode</div>)}
                 filter={[]}
                 setFilter={vi.fn()}
                 onLukk={vi.fn()}
-                plassering="hoyre"
+                plassering={InfoPanelPlassering.HORISONTAL}
                 setPlassering={vi.fn()}
             />,
         )
@@ -140,12 +142,12 @@ describe('DetaljerDrawer vedtaksoppslag', () => {
         })
 
         rerender(
-            <DetaljerDrawer
-                innhold={lagSoknadDrawerInnhold({ id: '11111111-1111-1111-1111-111111111111' }, <div>Periode</div>)}
+            <InfoPanel
+                innhold={lagSoknadPanelInnhold({ id: '11111111-1111-1111-1111-111111111111' }, <div>Periode</div>)}
                 filter={[]}
                 setFilter={vi.fn()}
                 onLukk={vi.fn()}
-                plassering="hoyre"
+                plassering={InfoPanelPlassering.HORISONTAL}
                 setPlassering={vi.fn()}
             />,
         )
@@ -165,12 +167,12 @@ describe('DetaljerDrawer vedtaksoppslag', () => {
         })
 
         render(
-            <DetaljerDrawer
-                innhold={lagSoknadDrawerInnhold({ id: '11111111-1111-1111-1111-111111111111' }, <div>Periode</div>)}
+            <InfoPanel
+                innhold={lagSoknadPanelInnhold({ id: '11111111-1111-1111-1111-111111111111' }, <div>Periode</div>)}
                 filter={[]}
                 setFilter={vi.fn()}
                 onLukk={vi.fn()}
-                plassering="hoyre"
+                plassering={InfoPanelPlassering.HORISONTAL}
                 setPlassering={vi.fn()}
             />,
         )

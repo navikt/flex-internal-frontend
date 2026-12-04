@@ -10,7 +10,8 @@ import { useValgtFnr } from '../utils/useValgtFnr'
 
 import { ValgteFilter } from './Filter'
 import VelgZoomPeriode from './VelgZoomPeriode'
-import DetaljerDrawer, { lagSykmeldingDrawerInnhold, lagSoknadDrawerInnhold } from './DetaljerDrawer'
+import InfoPanel from './InfoPanel/InfoPanel'
+import { lagSykmeldingPanelInnhold, lagSoknadPanelInnhold } from './InfoPanel/panelInnhold'
 import { useTidslinjeKombinert } from './kombinert/useTidslinjeKombinert'
 import NavigerTidsvindu from './NavigerTidsvindu'
 import SykmeldingTidslinje from './kombinert/SykmeldingTidslinje'
@@ -74,7 +75,7 @@ const TidslinjeKombinert = ({ sykmeldinger, soknader, klipp }: Props): React.Rea
                 const perioder = sorterPerioder(perioderMedDatoer(sykmelding))
                 if (perioder.length > 0) {
                     const periodeInfo = <ViktigeFeltForSykmelding sykmelding={sykmelding} perioder={perioder} />
-                    drawerContent = lagSykmeldingDrawerInnhold(sykmelding, periodeInfo)
+                    drawerContent = lagSykmeldingPanelInnhold(sykmelding, periodeInfo)
                     periodStart = perioder[0].startDato
                     periodEnd = perioder[perioder.length - 1].sluttDato
                 }
@@ -83,7 +84,7 @@ const TidslinjeKombinert = ({ sykmeldinger, soknader, klipp }: Props): React.Rea
                 const fomDato = soknad.fom
                 const tomDato = soknad.tom
                 const periodeInfo = <ViktigeFeltForSoknad soknad={soknad} />
-                drawerContent = lagSoknadDrawerInnhold(soknad, periodeInfo, ikonParForSoknad(soknad))
+                drawerContent = lagSoknadPanelInnhold(soknad, periodeInfo, ikonParForSoknad(soknad))
                 periodStart = fomDato ?? null
                 periodEnd = tomDato ?? null
             }
@@ -185,7 +186,7 @@ const TidslinjeKombinert = ({ sykmeldinger, soknader, klipp }: Props): React.Rea
                     />
                 </>
             )}
-            <DetaljerDrawer
+            <InfoPanel
                 innhold={drawerInnhold}
                 filter={filter}
                 setFilter={setFilter}

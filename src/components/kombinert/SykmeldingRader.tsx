@@ -6,8 +6,8 @@ import { erPeriodeInnenforTidsvindu } from '../../utils/tidslinjeUtils'
 import { formaterDato, toDate } from '../../utils/dato-utils'
 import { sorterSykmeldingGrupperEtterSignaturDato } from '../../utils/kombinertTidslinjeSortering'
 import { ikonForSykmeldingPerioder, ikonParForSykmeldingPerioder } from '../../utils/tidslinjeIkonUtils'
-import type { DrawerInnhold } from '../DetaljerDrawer'
-import { lagSykmeldingDrawerInnhold } from '../DetaljerDrawer'
+import type { PanelInnhold } from '../InfoPanel/komponentTyper'
+import { lagSykmeldingPanelInnhold } from '../InfoPanel/panelInnhold'
 import ViktigeFeltForSykmelding from '../periodeinfo/ViktigeFeltForSykmelding'
 import {
     perioderMedDatoer,
@@ -18,7 +18,7 @@ import {
 
 import type { SammenlignElement } from './useTidslinjeKombinert'
 
-export type OnPeriodeValgt = (periodeId: string | null, kildeId: string | null, drawer: DrawerInnhold | null) => void
+export type OnPeriodeValgt = (periodeId: string | null, kildeId: string | null, drawer: PanelInnhold | null) => void
 
 interface Props {
     sykmeldingerGruppertPaArbeidsgiver: Map<string, SykmeldingerPerArbeidsgiver>
@@ -109,7 +109,7 @@ export const lagSykmeldingRader = ({
                                 onPeriodeValgt(
                                     sykmeldingAktivId,
                                     sykmeldingAktivId,
-                                    lagSykmeldingDrawerInnhold(sykmelding, periodeInfo, ikonHeader),
+                                    lagSykmeldingPanelInnhold(sykmelding, periodeInfo, ikonHeader),
                                 )
                             }
                         }}
