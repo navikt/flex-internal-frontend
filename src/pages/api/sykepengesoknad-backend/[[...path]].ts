@@ -17,6 +17,7 @@ const tillatteApier = [
     'POST /api/v1/flex/yrkesskade',
     'POST /api/v1/flex/fta-vedtak-for-person',
     'GET /api/v1/flex/sykepengesoknader/[uuid]',
+    'GET /api/v1/flex/fta-vedtak/[uuid]',
     'GET /api/v1/flex/fta-vedtak/ubehandlede',
     'POST /api/v1/flex/fta-vedtak-for-person/opprett',
     'POST /api/v1/flex/fta-vedtak/endre-status',
