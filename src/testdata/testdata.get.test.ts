@@ -26,6 +26,21 @@ async function hentMockGet(backend: string, sti: string) {
 }
 
 describe('mockApi GET med ID', () => {
+    it.each(['12345678-1234-1234-1234-123456789012', '87654321-4321-4321-4321-210987654321'])(
+        'finner fødselsnummer fra friskmeldt-vedtak med ID %s',
+        async (id) => {
+            vi.useFakeTimers()
+            try {
+                const { status, json } = await hentMockGet('sykepengesoknad-backend', `/api/v1/flex/fta-vedtak/${id}`)
+
+                expect(status).toHaveBeenCalledWith(200)
+                expect(json).toHaveBeenCalledWith({ fnr: '11111111111' })
+            } finally {
+                vi.useRealTimers()
+            }
+        },
+    )
+
     it('returnerer søknaden som har ID-en i URL-en, ikke første søknad', async () => {
         vi.useFakeTimers()
         try {
@@ -64,6 +79,7 @@ describe('mockApi GET med ID', () => {
 
     it.each([
         ['sykepengesoknad-backend', '/api/v1/flex/sykepengesoknader'],
+        ['sykepengesoknad-backend', '/api/v1/flex/fta-vedtak'],
         ['flex-sykmeldinger-backend', '/api/v1/flex/sykmeldinger'],
     ])('gir 404 når %s ikke har oppgitt ID', async (backend, sti) => {
         vi.useFakeTimers()

@@ -10,10 +10,22 @@ import {
 } from '../queryhooks/useVedtaksperioderMedInntektsmeldinger'
 import { BackendProxyOpts, validerKall } from '../proxy/backendproxy'
 import { HentIdenterRequest } from '../queryhooks/useIdenter'
+import { FtaVedtak } from '../queryhooks/useFtaVedtak'
 
 import { sykepengesoknaderTestdata } from './sykepengesoknaderTestdata'
 import { sykmeldingerTestdata } from './sykmeldingerTestdata'
 import { hentVedtakTestdata } from './vedtakTestdata'
+
+const friskmeldtVedtakTestdata: FtaVedtak = {
+    id: '12345678-1234-1234-1234-123456789012',
+    vedtakUuid: '87654321-4321-4321-4321-210987654321',
+    fnr: '11111111111',
+    fom: '2024-05-01',
+    tom: '2024-05-31',
+    behandletStatus: 'NY',
+    ignorerArbeidssokerregister: true,
+    opprettet: '2024-05-14T05:12:14.978695Z',
+}
 
 const vedtaksperiodeTestdata: FullVedtaksperiodeBehandling[] = [
     {
@@ -301,6 +313,18 @@ export async function mockApi(opts: BackendProxyOpts): Promise<void> {
         res.end()
         return
     }
+    if (validert.api == 'GET /api/v1/flex/fta-vedtak/[uuid]') {
+        const id = validert.rewritedPath.split('?')[0].split('/').at(-1)
+        if (id !== friskmeldtVedtakTestdata.id && id !== friskmeldtVedtakTestdata.vedtakUuid) {
+            res.status(404)
+            res.end()
+            return
+        }
+        res.status(200)
+        res.json({ fnr: friskmeldtVedtakTestdata.fnr })
+        res.end()
+        return
+    }
     if (validert.api == 'GET /api/v1/flex/sykepengesoknader/[uuid]') {
         const id = validert.rewritedPath.split('?')[0].split('/').at(-1)
         const soknad = sykepengesoknaderTestdata.sykepengesoknadListe.find((s) => s.id === id)
@@ -545,14 +569,7 @@ export async function mockApi(opts: BackendProxyOpts): Promise<void> {
     if (validert.api == 'POST /api/v1/flex/fta-vedtak-for-person') {
         res.status(200)
         res.json([
-            {
-                id: '123',
-                fom: '2024-05-01',
-                tom: '2024-05-31',
-                behandletStatus: 'NY',
-                ignorerArbeidssokerregister: true,
-                opprettet: '2024-05-14T05:12:14.978695Z',
-            },
+            friskmeldtVedtakTestdata,
             {
                 id: '12234233',
                 fom: '2024-05-01',
@@ -579,16 +596,7 @@ export async function mockApi(opts: BackendProxyOpts): Promise<void> {
     }
     if (validert.api == 'GET /api/v1/flex/fta-vedtak/ubehandlede') {
         res.status(200)
-        res.json([
-            {
-                id: '123',
-                fom: '2024-05-01',
-                tom: '2024-05-31',
-                fnr: '11111111111',
-                behandletStatus: 'NY',
-                opprettet: '2024-05-14T05:12:14.978695Z',
-            },
-        ])
+        res.json([friskmeldtVedtakTestdata])
         res.end()
         return
     }
