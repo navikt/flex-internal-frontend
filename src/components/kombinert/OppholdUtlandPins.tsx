@@ -3,8 +3,8 @@ import { EarthIcon } from '@navikt/aksel-icons'
 import { Timeline } from '@navikt/ds-react'
 
 import { ArbeidsgiverGruppering } from '../../utils/gruppering'
-import { lagOppholdUtlandPanelInnhold } from '../InfoPanel/panelInnhold'
-import { PanelInnhold } from '../InfoPanel/komponentTyper'
+import { lagOppholdUtlandPanelInnhold } from '../infoPanel/panelInnhold'
+import { PanelInnhold } from '../infoPanel/komponentTyper'
 import ViktigeFeltForSoknad from '../periodeinfo/ViktigeFeltForSoknad'
 
 export type OnDrawerValgt = (kildeId: string | null, drawer: PanelInnhold | null) => void

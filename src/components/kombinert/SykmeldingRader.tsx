@@ -6,8 +6,8 @@ import { erPeriodeInnenforTidsvindu } from '../../utils/tidslinjeUtils'
 import { formaterDato, toDate } from '../../utils/dato-utils'
 import { sorterSykmeldingGrupperEtterSignaturDato } from '../../utils/kombinertTidslinjeSortering'
 import { ikonForSykmeldingPerioder, ikonParForSykmeldingPerioder } from '../../utils/tidslinjeIkonUtils'
-import type { PanelInnhold } from '../InfoPanel/komponentTyper'
-import { lagSykmeldingPanelInnhold } from '../InfoPanel/panelInnhold'
+import type { PanelInnhold } from '../infoPanel/komponentTyper'
+import { lagSykmeldingPanelInnhold } from '../infoPanel/panelInnhold'
 import ViktigeFeltForSykmelding from '../periodeinfo/ViktigeFeltForSykmelding'
 import {
     perioderMedDatoer,

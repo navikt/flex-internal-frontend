@@ -4,7 +4,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { addDays, isSameDay, subDays, subMonths, subYears } from 'date-fns'
 
-import VelgZoomPeriode from './VelgZoomPeriode'
+import VelgZoomPeriode from '../VelgZoomPeriode'
 
 describe('VelgZoomPeriode', () => {
     describe('rendring', () => {

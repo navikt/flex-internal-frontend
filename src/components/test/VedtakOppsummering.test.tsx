@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 
-import { VedtakOppsummering } from './VedtakOppsummering'
+import { VedtakOppsummering } from '../VedtakOppsummering'
 
 describe('VedtakOppsummering', () => {
     it('viser faktiske utbetalingsdager med beløp per mottaker og bevarer rådata', async () => {
@@ -26,16 +26,16 @@ describe('VedtakOppsummering', () => {
                                 {
                                     dato: '2026-03-02',
                                     type: 'NavDag',
-                                    beløpTilSykmeldt: 1200,
-                                    beløpTilArbeidsgiver: 0,
+                                    belopTilSykmeldt: 1200,
+                                    belopTilArbeidsgiver: 0,
                                     sykdomsgrad: 50,
                                     begrunnelser: [],
                                 },
                                 {
                                     dato: '2026-03-03',
                                     type: 'AvvistDag',
-                                    beløpTilSykmeldt: null,
-                                    beløpTilArbeidsgiver: 300,
+                                    belopTilSykmeldt: null,
+                                    belopTilArbeidsgiver: 300,
                                     begrunnelser: ['MinimumInntekt'],
                                 },
                             ],

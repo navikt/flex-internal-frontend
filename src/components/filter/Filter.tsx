@@ -2,7 +2,7 @@ import { Chips } from '@navikt/ds-react'
 import React, { Fragment, useState } from 'react'
 
 export interface Filter {
-    prop: string
+    nokkel: string
     verdi: string
     inkluder: boolean
 }
@@ -16,7 +16,7 @@ export function ValgteFilter({
 }) {
     const [deaktiverteFilter, setDeaktiverteFilter] = useState<Filter[]>([])
 
-    const filterNokkel = (f: Filter) => `${f.prop}_${f.inkluder ? 'inkluder' : 'ekskluder'}_${f.verdi}`
+    const filterNokkel = (f: Filter) => `${f.nokkel}_${f.inkluder ? 'inkluder' : 'ekskluder'}_${f.verdi}`
 
     function filterOnClick(e: React.MouseEvent<HTMLButtonElement, MouseEvent>, f: Filter) {
         if (e.target instanceof HTMLSpanElement) {
@@ -55,7 +55,7 @@ export function ValgteFilter({
                     key={filterNokkel(f)}
                     onClick={(e) => filterOnClick(e, f)}
                 >
-                    {f.prop + (f.inkluder ? ' = ' : ' != ') + f.verdi}
+                    {f.nokkel + (f.inkluder ? ' = ' : ' != ') + f.verdi}
                 </Chips.Removable>
             ))}
             {deaktiverteFilter.map((f) => (
@@ -64,7 +64,7 @@ export function ValgteFilter({
                     key={filterNokkel(f) + '_deaktivert'}
                     onClick={(e) => filterOnClick(e, f)}
                 >
-                    {f.prop + (f.inkluder ? ' = ' : ' != ') + f.verdi}
+                    {f.nokkel + (f.inkluder ? ' = ' : ' != ') + f.verdi}
                 </Chips.Removable>
             ))}
         </Chips>
@@ -77,14 +77,14 @@ export function FilterFelt({
     filter,
     setFilter,
     barn,
-    markerHeleRad = false,
+    markerRad = false,
 }: {
     prop: string
     verdi: unknown
     filter: Filter[]
     setFilter: React.Dispatch<React.SetStateAction<Filter[]>>
     barn: React.ReactNode
-    markerHeleRad?: boolean
+    markerRad?: boolean
 }) {
     const inkluderFarger = {
         bakgrunn: '#ccffd8',
@@ -97,18 +97,18 @@ export function FilterFelt({
     }
 
     const inkluderFilter: Filter = {
-        prop: prop,
+        nokkel: prop,
         verdi: JSON.stringify(verdi),
         inkluder: true,
     }
     const ekskluderFilter: Filter = {
-        prop: prop,
+        nokkel: prop,
         verdi: JSON.stringify(verdi),
         inkluder: false,
     }
 
     function erSammeFilter(a: Filter, b: Filter) {
-        return a.prop === b.prop && a.verdi === b.verdi && a.inkluder === b.inkluder
+        return a.nokkel === b.nokkel && a.verdi === b.verdi && a.inkluder === b.inkluder
     }
 
     function finnesFilter(filterliste: Filter[], kandidat: Filter) {
@@ -157,7 +157,7 @@ export function FilterFelt({
             type="button"
             onClick={byttFilter}
             className={
-                markerHeleRad
+                markerRad
                     ? 'flex w-full items-start rounded text-left'
                     : 'inline-flex items-center rounded text-left'
             }
@@ -165,13 +165,13 @@ export function FilterFelt({
                 ...markeringsstil,
                 borderRadius: '0.35rem',
                 cursor: 'pointer',
-                paddingInline: markerHeleRad ? '0.55rem' : '0.45rem',
-                paddingBlock: markerHeleRad ? '0.3rem' : '0.2rem',
+                paddingInline: markerRad ? '0.55rem' : '0.45rem',
+                paddingBlock: markerRad ? '0.3rem' : '0.2rem',
             }}
             aria-label={`Bytt filter for ${prop}`}
             aria-pressed={markering !== 'ingen'}
         >
-            <span className={markerHeleRad ? 'w-full' : undefined}>{barn}</span>
+            <span className={markerRad ? 'w-full' : undefined}>{barn}</span>
         </button>
     )
 }

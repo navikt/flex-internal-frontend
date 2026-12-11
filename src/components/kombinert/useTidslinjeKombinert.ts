@@ -8,16 +8,16 @@ import { filtrerPaFilter } from '../../utils/filterlogikk'
 import gruppertOgFiltrert from '../../utils/gruppering'
 import { hentDatospenn, validerSykmeldingsDatoer } from '../../utils/sykmeldingValidering'
 import { beregnAktivTidsvindu, erPeriodeInnenforTidsvindu } from '../../utils/tidslinjeUtils'
-import { PanelInnhold } from '../InfoPanel/komponentTyper'
-import { lagSammenlignPanelInnhold } from '../InfoPanel/panelInnhold'
-import type { Filter } from '../Filter'
+import { PanelInnhold } from '../infoPanel/komponentTyper'
+import { lagSammenlignPanelInnhold } from '../infoPanel/panelInnhold'
+import type { Filter } from '../filter/Filter'
 import {
     grupperSykmeldingerPaArbeidsgiver,
     perioderMedDatoer,
     sorterPerioder,
 } from '../sykmelding/sykmeldingTidslinjeUtils'
 
-import {InfoPanelPlassering} from '../InfoPanel/komponentTyper'
+import {InfoPanelPlassering} from '../infoPanel/komponentTyper'
 
 export interface SammenlignElement {
     kildeId: string

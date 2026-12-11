@@ -1,4 +1,4 @@
-import { Filter } from '../components/Filter'
+import { Filter } from '../components/filter/Filter'
 
 export interface StiOppslag {
     finnes: boolean
@@ -33,7 +33,7 @@ export const hentVerdiFraSti = (objekt: unknown, sti: string): StiOppslag => {
 
 export const passerAlleFilter = (objekt: unknown, filter: Filter[]): boolean => {
     return filter.every((f) => {
-        const oppslag = hentVerdiFraSti(objekt, f.prop)
+        const oppslag = hentVerdiFraSti(objekt, f.nokkel)
         if (!oppslag.finnes) return false
 
         const verdi = JSON.stringify(oppslag.verdi)

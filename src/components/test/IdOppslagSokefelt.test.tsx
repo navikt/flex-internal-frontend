@@ -3,7 +3,7 @@ import { vi, describe, it, expect, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
-import IdOppslagSokefelt from './IdOppslagSokefelt'
+import IdOppslagSokefelt from '../IdOppslagSokefelt'
 
 const mockSettFnr = vi.fn()
 const mockNullstillFnr = vi.fn()

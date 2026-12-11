@@ -1,7 +1,7 @@
 import { logger } from '@navikt/next-logger'
 
 import { KlippetSykepengesoknadRecord, Soknad } from '../queryhooks/useSoknader'
-import { Filter } from '../components/Filter'
+import { Filter } from '../components/filter/Filter'
 
 import { sortert } from './soknadSortering'
 import { Klipp, maxTom, minFom, perioderSomMangler, sykmeldingDager } from './overlapp'

@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
-import NavigerTidsvindu from './NavigerTidsvindu'
+import NavigerTidsvindu from '../NavigerTidsvindu'
 
 describe('NavigerTidsvindu', () => {
     const dato = (isoString: string) => new Date(isoString)

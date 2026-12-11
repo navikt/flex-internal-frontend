@@ -1,11 +1,9 @@
 import React, { useState } from 'react'
 import { BodyShort, Heading, ReadMore, Table } from '@navikt/ds-react'
-
 import type { RSVedtakWrapper, Utbetalingsdag } from '../queryhooks/useVedtakForSoknad'
 import { formaterDato, toDateEllerUndefined } from '../utils/dato-utils'
-
-import { Detaljer } from './Detaljer'
-import type { Filter } from './Filter'
+import { Detaljer } from './infoPanel/spmRekursjon/Detaljer'
+import type { Filter } from './filter/Filter'
 
 const kroneformat = new Intl.NumberFormat('nb-NO')
 

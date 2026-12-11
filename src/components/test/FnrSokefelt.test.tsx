@@ -3,7 +3,7 @@ import { vi, describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
-import FnrSokefelt from './FnrSokefelt'
+import FnrSokefelt from '../FnrSokefelt'
 
 vi.mock('../utils/useValgtFnr', () => ({
     useValgtFnr: () => ({

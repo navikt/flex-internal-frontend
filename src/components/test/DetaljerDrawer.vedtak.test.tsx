@@ -3,22 +3,22 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
-import InfoPanel from './InfoPanel/InfoPanel'
-import { lagSoknadPanelInnhold, lagSykmeldingPanelInnhold } from './InfoPanel/panelInnhold'
-import { InfoPanelPlassering } from './InfoPanel/komponentTyper'
+import InfoPanel from '../infoPanel/InfoPanel'
+import { lagSoknadPanelInnhold, lagSykmeldingPanelInnhold } from '../infoPanel/panelInnhold'
+import { InfoPanelPlassering } from '../infoPanel/komponentTyper'
 
 const mockRefetch = vi.fn()
 const mockUseVedtakForSoknad = vi.fn()
 
-vi.mock('../queryhooks/useSoknadKafkaformat', () => ({
+vi.mock('../../queryhooks/useSoknadKafkaformat', () => ({
     useSoknadKafkaformat: () => ({ data: null, isLoading: false }),
 }))
 
-vi.mock('../queryhooks/useVedtakForSoknad', () => ({
+vi.mock('../../queryhooks/useVedtakForSoknad', () => ({
     useVedtakForSoknad: (...args: unknown[]) => mockUseVedtakForSoknad(...args),
 }))
 
-vi.mock('../utils/useValgtFnr', () => ({
+vi.mock('../../utils/useValgtFnr', () => ({
     useValgtFnr: () => ({ fnr: '12345678901' }),
 }))
 

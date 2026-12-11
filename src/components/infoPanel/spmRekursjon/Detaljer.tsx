@@ -1,46 +1,12 @@
-import React, { Fragment } from 'react'
-
-import { erGyldigDato, formaterDato, toDate } from '../utils/dato-utils'
-
-import { Filter, FilterFelt } from './Filter'
-
-const erObjekt = (verdi: unknown): verdi is Record<string, unknown> =>
-    typeof verdi === 'object' && verdi !== null && !Array.isArray(verdi)
-
-const erDatostreng = (verdi: string): boolean => {
-    if (!/^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d{1,9})?)?(?:Z|[+-]\d{2}:\d{2})?)?$/.test(verdi)) {
-        return false
-    }
-    return erGyldigDato(toDate(verdi))
-}
-
-const harTidspunkt = (verdi: string): boolean => /[T ]\d{2}:\d{2}/.test(verdi)
-
-const erTom = (verdi: unknown): boolean =>
-    (Array.isArray(verdi) && verdi.length === 0) || (erObjekt(verdi) && Object.keys(verdi).length === 0)
-
-const erBladverdi = (verdi: unknown): boolean =>
-    erGyldigDato(verdi) || (!Array.isArray(verdi) && !erObjekt(verdi)) || erTom(verdi)
-
-const formaterVerdi = (verdi: unknown): string => {
-    if (erGyldigDato(verdi)) return formaterDato(verdi, 'd MMM yyyy HH:mm')
-    if (typeof verdi === 'string') {
-        if (erDatostreng(verdi)) {
-            const dato = toDate(verdi)
-            return formaterDato(dato, harTidspunkt(verdi) ? 'd MMM yyyy HH:mm' : 'd MMM yyyy')
-        }
-        return verdi
-    }
-    if (verdi === null) return 'null'
-    if (verdi === undefined) return 'undefined'
-    return String(verdi)
-}
+import React from 'react'
+import { Filter, FilterFelt } from '../../filter/Filter'
+import { erBladverdi, formaterVerdi, erObjekt } from './rekursjonHjelpFunksjoner'
 
 const renderVerdi = (
     verdi: unknown,
     filter: Filter[],
     setFilter: React.Dispatch<React.SetStateAction<Filter[]>>,
-    sti: string,
+    nokkel: string,
 ): React.ReactNode => {
     if (erBladverdi(verdi)) {
         return <span>{formaterVerdi(verdi)}</span>
@@ -52,7 +18,7 @@ const renderVerdi = (
         return (
             <ul className="ml-3 list-none">
                 {verdi.map((element, indeks) => {
-                    const elementSti = `${sti}[${indeks}]`
+                    const elementSti = `${nokkel}[${indeks}]`
 
                     if (erBladverdi(element)) {
                         return (
@@ -62,13 +28,12 @@ const renderVerdi = (
                                     verdi={element}
                                     filter={filter}
                                     setFilter={setFilter}
-                                    markerHeleRad
+                                    markerRad
                                     barn={<span>{formaterVerdi(element)}</span>}
                                 />
                             </li>
                         )
                     }
-
                     return (
                         <li key={elementSti} className={indeks > 0 ? 'mt-1 border-t border-gray-200 pt-1' : 'mt-0.5'}>
                             {renderVerdi(element, filter, setFilter, elementSti)}
@@ -86,7 +51,7 @@ const renderVerdi = (
         return (
             <div className="ml-3">
                 {nokler.map(([nokkel, nestetVerdi]) => {
-                    const nestetSti = sti ? `${sti}.${nokkel}` : nokkel
+                    const nestetSti = nokkel ? `${nokkel}.${nokkel}` : nokkel
                     const bladverdi = erBladverdi(nestetVerdi)
 
                     return (
@@ -97,7 +62,7 @@ const renderVerdi = (
                                     verdi={nestetVerdi}
                                     filter={filter}
                                     setFilter={setFilter}
-                                    markerHeleRad
+                                    markerRad
                                     barn={
                                         <>
                                             <span className="font-semibold">{nokkel}:</span>{' '}
@@ -117,7 +82,6 @@ const renderVerdi = (
             </div>
         )
     }
-
     return <span>{formaterVerdi(verdi)}</span>
 }
 
@@ -130,26 +94,23 @@ const renderRotnivaa = (
     return (
         <div className="divide-y divide-gray-100">
             {nokler.map(([nokkel, verdi]) => {
-                const sti = nokkel
-                const bladverdi = erBladverdi(verdi)
-
                 return (
                     <div key={nokkel} className="py-0.5">
                         <div className="flex min-w-0 items-baseline gap-1.5 text-ax-medium">
                             <span className="shrink-0 font-semibold text-gray-500">{nokkel}:</span>
-                            {bladverdi && (
-                                <FilterFelt
-                                    prop={sti}
+                            {erBladverdi(verdi) && (
+                                <FilterFelt //TODO!
+                                    prop={nokkel}
                                     verdi={verdi}
                                     filter={filter}
                                     setFilter={setFilter}
-                                    markerHeleRad
+                                    markerRad
                                     barn={<span className="text-gray-900">{formaterVerdi(verdi)}</span>}
                                 />
                             )}
                         </div>
-                        {!bladverdi && (
-                            <div className="text-sm text-gray-900">{renderVerdi(verdi, filter, setFilter, sti)}</div>
+                        {!erBladverdi(verdi) && (
+                            <div className="text-sm text-gray-900">{renderVerdi(verdi, filter, setFilter, nokkel)}</div>
                         )}
                     </div>
                 )
@@ -158,6 +119,7 @@ const renderRotnivaa = (
     )
 }
 
+//Rekursjon
 export const Detaljer = ({
     soknadData,
     aktivFilter,
@@ -166,4 +128,4 @@ export const Detaljer = ({
     soknadData: object
     aktivFilter: Filter[]
     setFilter: React.Dispatch<React.SetStateAction<Filter[]>>
-}) => <Fragment>{renderRotnivaa(soknadData, aktivFilter, setFilter)}</Fragment>
+}) => <>{renderRotnivaa(soknadData, aktivFilter, setFilter)}</>

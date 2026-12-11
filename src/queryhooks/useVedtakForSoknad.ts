@@ -11,8 +11,8 @@ export interface Utbetalingsdag {
     dato: string
     type: string
     begrunnelser: string[]
-    beløpTilArbeidsgiver?: number | null
-    beløpTilSykmeldt?: number | null
+    belopTilArbeidsgiver?: number | null
+    belopTilSykmeldt?: number | null
     sykdomsgrad?: number | null
 }
 
