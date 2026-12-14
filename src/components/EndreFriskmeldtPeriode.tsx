@@ -41,15 +41,17 @@ export const EndreFriskmeldtPeriode = ({ fnr, vedtak, perioder }: Props) => {
     })
     const tilknyttedePerioder = perioder.filter((periode) => periode.vedtaksperiodeId === vedtak.id)
     const periode = tilknyttedePerioder.length === 1 ? tilknyttedePerioder[0] : undefined
-    const kanOppdateres = Boolean(periode && vedtak.behandletStatus === 'BEHANDLET')
+    const erOverlapp = vedtak.behandletStatus === 'OVERLAPP'
+    const statusTillaterDatoendring = vedtak.behandletStatus === 'BEHANDLET' || erOverlapp
+    const kanEndreUtenPeriode = erOverlapp && tilknyttedePerioder.length === 0
+    const kanOppdateres = statusTillaterDatoendring && (Boolean(periode) || kanEndreUtenPeriode)
     const fomStreng = fom ? formaterDato(fom, 'yyyy-MM-dd') : undefined
     const tomStreng = tom ? formaterDato(tom, 'yyyy-MM-dd') : undefined
     const ugyldigRekkefolge = Boolean(fomStreng && tomStreng && tomStreng < fomStreng)
     const erEndret =
         fomStreng !== vedtak.fom ||
         tomStreng !== vedtak.tom ||
-        fomStreng !== periode?.vedtaksperiodeFom ||
-        tomStreng !== periode?.vedtaksperiodeTom
+        (periode && (fomStreng !== periode.vedtaksperiodeFom || tomStreng !== periode.vedtaksperiodeTom))
 
     return (
         <Box as="section" aria-label={`Endre periode for vedtak ${vedtak.id}`} borderWidth="1" padding="space-16">
@@ -57,11 +59,17 @@ export const EndreFriskmeldtPeriode = ({ fnr, vedtak, perioder }: Props) => {
                 <Heading level="3" size="xsmall">
                     Endre periode for vedtak {vedtak.id}
                 </Heading>
-                <BodyShort>Oppdaterer fom og tom i både sykepengesoknad-backend og arbeidssøkerperioden.</BodyShort>
-                {vedtak.behandletStatus !== 'BEHANDLET' && (
-                    <Alert variant="info">Datoene kan bare endres for vedtak som har status BEHANDLET.</Alert>
+                <BodyShort>
+                    {kanEndreUtenPeriode
+                        ? 'Ingen tilknyttet arbeidssøkerperiode funnet. Datoene oppdateres bare i sykepengesoknad-backend.'
+                        : 'Oppdaterer fom og tom i både sykepengesoknad-backend og arbeidssøkerperioden.'}
+                </BodyShort>
+                {!statusTillaterDatoendring && (
+                    <Alert variant="info">
+                        Datoene kan bare endres for vedtak som har status BEHANDLET eller OVERLAPP.
+                    </Alert>
                 )}
-                {!periode && (
+                {!periode && !kanEndreUtenPeriode && (
                     <Alert variant="warning">
                         {tilknyttedePerioder.length === 0
                             ? 'Ingen tilknyttet arbeidssøkerperiode funnet. Datoene kan ikke oppdateres.'
@@ -119,11 +127,11 @@ export const EndreFriskmeldtPeriode = ({ fnr, vedtak, perioder }: Props) => {
                             (!erEndret && !oppdaterPeriode.isError)
                         }
                         onClick={() => {
-                            if (kanOppdateres && periode && fomStreng && tomStreng) {
+                            if (kanOppdateres && fomStreng && tomStreng) {
                                 oppdaterPeriode.mutate({
                                     fnr,
                                     vedtakId: vedtak.id,
-                                    arbeidssokerperiodeId: periode.id,
+                                    arbeidssokerperiodeId: periode?.id,
                                     fom: fomStreng,
                                     tom: tomStreng,
                                 })
