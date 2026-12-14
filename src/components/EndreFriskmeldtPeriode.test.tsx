@@ -108,32 +108,56 @@ describe('EndreFriskmeldtPeriode', () => {
         ])
     })
 
-    it('kan rette ulike datoer i systemene uten å endre feltene først', async () => {
+    it.each(['BEHANDLET', 'OVERLAPP'])(
+        'kan rette ulike datoer i systemene for %s uten å endre feltene først',
+        async (behandletStatus) => {
+            const bruker = userEvent.setup()
+            const oppdater = vi.fn<typeof fetch>().mockResolvedValue(new Response(null, { status: 204 }))
+            vi.stubGlobal('fetch', oppdater)
+            visSkjema([{ ...periode, vedtaksperiodeFom: '2026-02-28' }], { ...vedtak, behandletStatus })
+
+            expect(screen.getByText(/Datoene er ulike i systemene/)).toBeInTheDocument()
+            await bruker.click(screen.getByRole('button', { name: 'Oppdater' }))
+
+            expect(await screen.findByText('Datoene er oppdatert.')).toBeInTheDocument()
+            expect(oppdater).toHaveBeenCalledTimes(4)
+            expect(oppdater.mock.calls.map(([, valg]) => JSON.parse(String(valg?.body)))).toEqual([
+                { id: vedtak.id, dato: vedtak.fom },
+                { id: periode.id, vedtaksperiodeFom: vedtak.fom },
+                { id: vedtak.id, dato: vedtak.tom },
+                { id: periode.id, vedtaksperiodeTom: vedtak.tom },
+            ])
+
+            await bruker.click(screen.getByRole('button', { name: 'Lukk' }))
+            expect(screen.queryByText('Datoene er oppdatert.')).not.toBeInTheDocument()
+
+            await bruker.click(screen.getByRole('button', { name: 'Oppdater' }))
+            expect(await screen.findByText('Datoene er oppdatert.')).toBeInTheDocument()
+
+            await bruker.clear(screen.getByRole('textbox', { name: 'Fra og med' }))
+            expect(screen.queryByText('Datoene er oppdatert.')).not.toBeInTheDocument()
+        },
+    )
+
+    it('oppdaterer bare vedtaket ved OVERLAPP uten tilknyttet arbeidssøkerperiode', async () => {
         const bruker = userEvent.setup()
         const oppdater = vi.fn<typeof fetch>().mockResolvedValue(new Response(null, { status: 204 }))
         vi.stubGlobal('fetch', oppdater)
-        visSkjema([{ ...periode, vedtaksperiodeFom: '2026-02-28' }])
+        visSkjema([{ ...periode, vedtaksperiodeId: 'annet-vedtak' }], { ...vedtak, behandletStatus: 'OVERLAPP' })
+        const fom = screen.getByRole('textbox', { name: 'Fra og med' })
+        const lagre = screen.getByRole('button', { name: 'Oppdater' })
 
-        expect(screen.getByText(/Datoene er ulike i systemene/)).toBeInTheDocument()
-        await bruker.click(screen.getByRole('button', { name: 'Oppdater' }))
+        expect(fom).toBeEnabled()
+        expect(lagre).toBeDisabled()
+        await bruker.clear(fom)
+        await bruker.type(fom, '02.03.2026')
+        await bruker.click(lagre)
 
         expect(await screen.findByText('Datoene er oppdatert.')).toBeInTheDocument()
-        expect(oppdater).toHaveBeenCalledTimes(4)
-        expect(oppdater.mock.calls.map(([, valg]) => JSON.parse(String(valg?.body)))).toEqual([
-            { id: vedtak.id, dato: vedtak.fom },
-            { id: periode.id, vedtaksperiodeFom: vedtak.fom },
-            { id: vedtak.id, dato: vedtak.tom },
-            { id: periode.id, vedtaksperiodeTom: vedtak.tom },
+        expect(oppdater.mock.calls.map(([url, valg]) => [url, JSON.parse(String(valg?.body))])).toEqual([
+            ['/api/sykepengesoknad-backend/api/v1/flex/fta-vedtak/endre-fom', { id: vedtak.id, dato: '2026-03-02' }],
+            ['/api/sykepengesoknad-backend/api/v1/flex/fta-vedtak/endre-tom', { id: vedtak.id, dato: vedtak.tom }],
         ])
-
-        await bruker.click(screen.getByRole('button', { name: 'Lukk' }))
-        expect(screen.queryByText('Datoene er oppdatert.')).not.toBeInTheDocument()
-
-        await bruker.click(screen.getByRole('button', { name: 'Oppdater' }))
-        expect(await screen.findByText('Datoene er oppdatert.')).toBeInTheDocument()
-
-        await bruker.clear(screen.getByRole('textbox', { name: 'Fra og med' }))
-        expect(screen.queryByText('Datoene er oppdatert.')).not.toBeInTheDocument()
     })
 
     it('viser delvis feil først når begge systemene er ferdige, og lar brukeren prøve igjen', async () => {
@@ -197,9 +221,9 @@ describe('EndreFriskmeldtPeriode', () => {
     it.each([
         { navn: 'manglende periode', perioder: [], valgtVedtak: vedtak },
         {
-            navn: 'flere tilknyttede perioder',
+            navn: 'flere tilknyttede perioder ved OVERLAPP',
             perioder: [periode, { ...periode, id: 'periode2' }],
-            valgtVedtak: vedtak,
+            valgtVedtak: { ...vedtak, behandletStatus: 'OVERLAPP' },
         },
         { navn: 'ubehandlet vedtak', perioder: [periode], valgtVedtak: { ...vedtak, behandletStatus: 'NY' } },
     ])('hindrer oppdatering ved $navn', ({ perioder, valgtVedtak }) => {

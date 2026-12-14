@@ -5,7 +5,7 @@ import { fetchMedRequestId } from '../utils/fetch'
 interface OppdaterPeriode {
     fnr: string
     vedtakId: string
-    arbeidssokerperiodeId: string
+    arbeidssokerperiodeId?: string
     fom: string
     tom: string
 }
@@ -15,7 +15,7 @@ export function useOppdaterFriskmeldtPeriode() {
 
     return useMutation({
         mutationFn: async ({ vedtakId, arbeidssokerperiodeId, fom, tom }: OppdaterPeriode) => {
-            const oppdateringer = [
+            const oppdateringer: { url: string; metode: string; request: Record<string, string> }[][] = [
                 [
                     {
                         url: '/api/sykepengesoknad-backend/api/v1/flex/fta-vedtak/endre-fom',
@@ -28,7 +28,9 @@ export function useOppdaterFriskmeldtPeriode() {
                         request: { id: vedtakId, dato: tom },
                     },
                 ],
-                [
+            ]
+            if (arbeidssokerperiodeId) {
+                oppdateringer.push([
                     {
                         url: '/api/flex-arbeidssokerregister-oppdatering/api/v1/flex/arbeidssokerperioder/oppdater-fom',
                         metode: 'PUT',
@@ -39,8 +41,8 @@ export function useOppdaterFriskmeldtPeriode() {
                         metode: 'PUT',
                         request: { id: arbeidssokerperiodeId, vedtaksperiodeTom: tom },
                     },
-                ],
-            ]
+                ])
+            }
             const resultater = await Promise.allSettled(
                 oppdateringer.map(async (oppdateringerForBackend) => {
                     // Endepunktene lagrer hele raden, så datoene i samme backend må oppdateres sekvensielt.
@@ -56,16 +58,20 @@ export function useOppdaterFriskmeldtPeriode() {
 
             if (resultater.some((resultat) => resultat.status === 'rejected')) {
                 throw new Error(
-                    'Kunne ikke oppdatere alle fire datoene. Datoene kan være delvis oppdatert. ' +
-                        'Prøv igjen for å lagre samme periode i begge systemene.',
+                    arbeidssokerperiodeId
+                        ? 'Kunne ikke oppdatere alle fire datoene. Datoene kan være delvis oppdatert. ' +
+                              'Prøv igjen for å lagre samme periode i begge systemene.'
+                        : 'Kunne ikke oppdatere begge datoene. Datoene kan være delvis oppdatert. Prøv igjen.',
                 )
             }
         },
-        onSettled: async (_, __, { fnr }) => {
+        onSettled: async (_, __, { fnr, arbeidssokerperiodeId }) => {
             await Promise.all([
                 queryClient.invalidateQueries({ queryKey: ['fta-vedtak-for-person', fnr] }),
                 queryClient.invalidateQueries({ queryKey: ['ubehandlede-fta-vedtak'] }),
-                queryClient.invalidateQueries({ queryKey: ['arbeidssokerperioder', fnr] }),
+                ...(arbeidssokerperiodeId
+                    ? [queryClient.invalidateQueries({ queryKey: ['arbeidssokerperioder', fnr] })]
+                    : []),
             ])
         },
     })
