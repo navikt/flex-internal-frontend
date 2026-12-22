@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { addDays } from 'date-fns'
-import { Alert, BodyShort, Button, Link, Radio, RadioGroup, ReadMore, Search } from '@navikt/ds-react'
+import { BodyShort, Button, HStack, InfoCard, Link, Radio, RadioGroup, ReadMore, Search } from '@navikt/ds-react'
+import { InformationSquareIcon, XMarkIcon } from '@navikt/aksel-icons'
 import { useMutation, useQueryClient, type UseMutationResult } from '@tanstack/react-query'
 
 import { initialProps, PrefetchResults } from '../initialprops/initialProps'
@@ -191,15 +192,21 @@ const Vedtaksperioder = ({ erMockBackend }: Pick<PrefetchResults, 'erMockBackend
                 )}
             </div>
             {cronJobMutation.data && (
-                <Alert
-                    variant="info"
-                    closeButton={true}
-                    onClose={() => {
-                        cronJobMutation.reset()
-                    }}
-                >
-                    <pre>{JSON.stringify(cronJobMutation.data, null, 2)}</pre>
-                </Alert>
+                <InfoCard data-color="info">
+                    <HStack align="start" gap="space-8" wrap={false}>
+                        <InfoCard.Message className="min-w-0 flex-1" icon={<InformationSquareIcon aria-hidden />}>
+                            <pre className="overflow-x-auto">{JSON.stringify(cronJobMutation.data, null, 2)}</pre>
+                        </InfoCard.Message>
+                        <Button
+                            type="button"
+                            data-color="neutral"
+                            variant="tertiary"
+                            size="small"
+                            onClick={() => cronJobMutation.reset()}
+                            icon={<XMarkIcon title="Lukk" />}
+                        />
+                    </HStack>
+                </InfoCard>
             )}
             {isRefetching && enabled && <span>Oppdaterer...</span>}
             {!isRefetching && data && data.vedtaksperioder.length === 0 && <span>Ingen vedtaksperioder</span>}

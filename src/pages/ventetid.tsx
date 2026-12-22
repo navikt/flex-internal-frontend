@@ -1,8 +1,9 @@
 import React, { useState } from 'react'
 import { differenceInCalendarDays } from 'date-fns'
-import { Alert, BodyShort, Box, Label, Search, Loader } from '@navikt/ds-react'
+import { BodyShort, Box, Label, Search, Loader } from '@navikt/ds-react'
 import { CheckmarkCircleFillIcon, CircleSlashFillIcon } from '@navikt/aksel-icons'
 
+import Alert from '../components/alert/Alert'
 import { initialProps } from '../initialprops/initialProps'
 import { useVentetid } from '../queryhooks/useVentetid'
 import { formaterDato, toDatePaakrevd } from '../utils/dato-utils'

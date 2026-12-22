@@ -1,8 +1,10 @@
 import React from 'react'
-import { Alert, ReadMore } from '@navikt/ds-react'
+import { ReadMore } from '@navikt/ds-react'
 
 import { formatterTimestamp } from '../utils/formatterDatoer'
 import { InntektsmeldingDbRecord } from '../queryhooks/useVedtaksperioderMedInntektsmeldinger'
+
+import Alert from './alert/Alert'
 
 export function InntektsmeldingView({ inntektsmeldinger }: { inntektsmeldinger: InntektsmeldingDbRecord[] }) {
     if (inntektsmeldinger.length === 0) {
