@@ -26,15 +26,15 @@ import { useNyttFriskmeldtVedtak } from '../queryhooks/useNyttFriskmeldtVedtak'
 import { useUbehandledeFtaVedtak } from '../queryhooks/useUbehandledeFtaVedtak'
 import { useEndreStatusMutation } from '../queryhooks/useEndreFtaVedtakStatus'
 import { formatterTimestamp } from '../utils/formatterDatoer'
-import ArbeidssokerperioderTable from '../components/FlexArbeidssokerregisterPerioder'
-import FnrSokefelt from '../components/FnrSokefelt'
+import ArbeidssokerperioderTable from '../components/flex-arbeidssokerregister-perioder/FlexArbeidssokerregisterPerioder'
+import FnrSokefelt from '../components/fnr-sokefelt/FnrSokefelt'
 import FtaVedtakSokefelt from '../components/FtaVedtakSokefelt'
 import { useFtaVedtakIgnorerArbeidssokerregister } from '../queryhooks/useFtaVedtakIgnorerArbeidssøkerregister'
 import { useDeleteFtaSoknadMutation } from '../queryhooks/useDeleteFtaSoknad'
 import { formaterDato, osloDate } from '../utils/dato-utils'
 import { useValgtFnr } from '../utils/useValgtFnr'
 import { useFlexArbeidssokerperioder } from '../queryhooks/useFlexArbeidssokerperioder'
-import { EndreFriskmeldtPeriode } from '../components/EndreFriskmeldtPeriode'
+import { EndreFriskmeldtPeriode } from '../components/endre-friskmeldt-periode/EndreFriskmeldtPeriode'
 
 export function beregnUkerMellomDatoer(fom: Date | undefined, tom: Date | undefined): number | undefined {
     if (!fom || !tom) {

@@ -1,7 +1,7 @@
 import React from 'react'
 import { allExpanded, defaultStyles, JsonView } from 'react-json-view-lite'
 
-import FnrSokefelt from '../components/FnrSokefelt'
+import FnrSokefelt from '../components/fnr-sokefelt/FnrSokefelt'
 import { initialProps } from '../initialprops/initialProps'
 import { useArbeidssoker } from '../queryhooks/useArbeidssoker'
 import { useValgtFnr } from '../utils/useValgtFnr'

@@ -3,9 +3,9 @@ import { BodyShort, Button, HStack } from '@navikt/ds-react'
 import { ChevronLeftIcon, ChevronRightIcon } from '@navikt/aksel-icons'
 import { differenceInCalendarDays, isAfter, isBefore } from 'date-fns'
 
-import { AktivTidsvindu } from '../utils/tidslinjeUtils'
-import { formaterDato } from '../utils/dato-utils'
-import { tilOsloDatoFraDato } from '../utils/dato-utils'
+import { AktivTidsvindu } from '../../utils/tidslinjeUtils'
+import { formaterDato } from '../../utils/dato-utils'
+import { tilOsloDatoFraDato } from '../../utils/dato-utils'
 
 type Blaretning = 'bakover' | 'framover'
 

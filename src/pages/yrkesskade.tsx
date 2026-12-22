@@ -2,7 +2,7 @@ import React from 'react'
 import { BodyShort, ReadMore, Table } from '@navikt/ds-react'
 import { allExpanded, defaultStyles, JsonView } from 'react-json-view-lite'
 
-import FnrSokefelt from '../components/FnrSokefelt'
+import FnrSokefelt from '../components/fnr-sokefelt/FnrSokefelt'
 import { initialProps } from '../initialprops/initialProps'
 import { useYrkesskade } from '../queryhooks/useYrkesskade'
 import { useValgtFnr } from '../utils/useValgtFnr'

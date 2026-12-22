@@ -2,10 +2,9 @@ import { DatePicker, ReadMore, Timeline, useDatepicker } from '@navikt/ds-react'
 import { addWeeks } from 'date-fns'
 import React from 'react'
 
-import { AaregResponse, Arbeidsforhold } from '../queryhooks/useAareg'
-import { toDate } from '../utils/dato-utils'
-
-import VelgZoomPeriode from './VelgZoomPeriode'
+import { AaregResponse, Arbeidsforhold } from '../../queryhooks/useAareg'
+import { toDate } from '../../utils/dato-utils'
+import VelgZoomPeriode from '../zoom-periode/VelgZoomPeriode'
 
 export function TidslinjeAareg({ aaregresponse }: { aaregresponse: AaregResponse }) {
     const datoer: Date[] = []

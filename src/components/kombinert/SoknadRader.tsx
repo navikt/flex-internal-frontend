@@ -10,7 +10,7 @@ import { erPeriodeInnenforTidsvindu } from '../../utils/tidslinjeUtils'
 import { ikonParForSoknad, ikonerForSoknad, klippIkon } from '../../utils/tidslinjeIkonUtils'
 import { sorterSoknadGrupperEtterSignaturDato } from '../../utils/kombinertTidslinjeSortering'
 import { arbeidsgiverLabelForSoknader } from '../../utils/soknadArbeidsgiverLabel'
-import { lagKlippetSoknadDrawerInnhold, lagSoknadDrawerInnhold } from '../DetaljerDrawer'
+import { lagKlippetSoknadDrawerInnhold, lagSoknadDrawerInnhold } from '../drawer/DetaljerDrawer'
 import ViktigeFeltForSoknad from '../periodeinfo/ViktigeFeltForSoknad'
 
 import type { SammenlignElement } from './useTidslinjeKombinert'

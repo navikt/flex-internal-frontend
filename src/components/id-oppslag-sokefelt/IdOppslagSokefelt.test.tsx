@@ -8,7 +8,7 @@ import IdOppslagSokefelt from './IdOppslagSokefelt'
 const mockSettFnr = vi.fn()
 const mockNullstillFnr = vi.fn()
 
-vi.mock('../utils/useValgtFnr', () => ({
+vi.mock('../../utils/useValgtFnr', () => ({
     useValgtFnr: () => ({
         fnr: undefined,
         settFnr: mockSettFnr,
@@ -23,11 +23,11 @@ vi.mock('../utils/useValgtFnr', () => ({
 const mockUseSoknad = vi.fn()
 const mockUseSykmelding = vi.fn()
 
-vi.mock('../queryhooks/useSoknad', () => ({
+vi.mock('../../queryhooks/useSoknad', () => ({
     useSoknad: (...args: unknown[]) => mockUseSoknad(...args),
 }))
 
-vi.mock('../queryhooks/useSykmelding', () => ({
+vi.mock('../../queryhooks/useSykmelding', () => ({
     useSykmelding: (...args: unknown[]) => mockUseSykmelding(...args),
 }))
 

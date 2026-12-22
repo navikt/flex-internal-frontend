@@ -1,7 +1,7 @@
 import React from 'react'
 import { Alert, BodyShort, Box, Label, Loader } from '@navikt/ds-react'
 
-import FnrSokefelt from '../components/FnrSokefelt'
+import FnrSokefelt from '../components/fnr-sokefelt/FnrSokefelt'
 import { initialProps } from '../initialprops/initialProps'
 import { useSyketilfellebiter } from '../queryhooks/useVentetid'
 import { useValgtFnr } from '../utils/useValgtFnr'

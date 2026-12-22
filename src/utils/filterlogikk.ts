@@ -1,4 +1,4 @@
-import { Filter } from '../components/Filter'
+import { Filter } from '../components/filter/Filter'
 
 export interface StiOppslag {
     finnes: boolean

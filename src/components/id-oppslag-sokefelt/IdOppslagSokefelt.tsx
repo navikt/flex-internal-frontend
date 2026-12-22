@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import { InlineMessage, Search } from '@navikt/ds-react'
 
-import { useSoknad } from '../queryhooks/useSoknad'
-import { useSykmelding } from '../queryhooks/useSykmelding'
-import { Soknad } from '../queryhooks/useSoknader'
-import { validerUuid } from '../utils/inputValidering'
-import { useValgtFnr } from '../utils/useValgtFnr'
+import { useSoknad } from '../../queryhooks/useSoknad'
+import { useSykmelding } from '../../queryhooks/useSykmelding'
+import { Soknad } from '../../queryhooks/useSoknader'
+import { validerUuid } from '../../utils/inputValidering'
+import { useValgtFnr } from '../../utils/useValgtFnr'
 
 export const IdOppslagSokefelt = () => {
     const { settFnr, settValgtPeriode } = useValgtFnr()

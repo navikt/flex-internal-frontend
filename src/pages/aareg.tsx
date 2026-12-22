@@ -2,10 +2,10 @@ import React from 'react'
 import { ReadMore } from '@navikt/ds-react'
 import { allExpanded, defaultStyles, JsonView } from 'react-json-view-lite'
 
-import FnrSokefelt from '../components/FnrSokefelt'
+import FnrSokefelt from '../components/fnr-sokefelt/FnrSokefelt'
 import { initialProps } from '../initialprops/initialProps'
 import { useAareg } from '../queryhooks/useAareg'
-import { TidslinjeAareg } from '../components/TidslinjeAareg'
+import { TidslinjeAareg } from '../components/tidslinje/TidslinjeAareg'
 import { useValgtFnr } from '../utils/useValgtFnr'
 
 const AaregPage = () => {

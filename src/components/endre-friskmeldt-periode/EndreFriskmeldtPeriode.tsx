@@ -2,10 +2,10 @@ import React, { useEffect } from 'react'
 import { Alert, BodyShort, Box, Button, DatePicker, Heading, HStack, VStack, useDatepicker } from '@navikt/ds-react'
 import { useIsMutating } from '@tanstack/react-query'
 
-import { FtaVedtak } from '../queryhooks/useFtaVedtak'
-import { ArbeidssokerperiodeResponse } from '../queryhooks/useFlexArbeidssokerperioder'
-import { useOppdaterFriskmeldtPeriode } from '../queryhooks/useOppdaterFriskmeldtPeriode'
-import { formaterDato, toDatePaakrevd } from '../utils/dato-utils'
+import { FtaVedtak } from '../../queryhooks/useFtaVedtak'
+import { ArbeidssokerperiodeResponse } from '../../queryhooks/useFlexArbeidssokerperioder'
+import { useOppdaterFriskmeldtPeriode } from '../../queryhooks/useOppdaterFriskmeldtPeriode'
+import { formaterDato, toDatePaakrevd } from '../../utils/dato-utils'
 
 interface Props {
     fnr: string

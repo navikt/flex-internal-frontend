@@ -8,15 +8,15 @@ import DetaljerDrawer, { lagSoknadDrawerInnhold, lagSykmeldingDrawerInnhold } fr
 const mockRefetch = vi.fn()
 const mockUseVedtakForSoknad = vi.fn()
 
-vi.mock('../queryhooks/useSoknadKafkaformat', () => ({
+vi.mock('../../queryhooks/useSoknadKafkaformat', () => ({
     useSoknadKafkaformat: () => ({ data: null, isLoading: false }),
 }))
 
-vi.mock('../queryhooks/useVedtakForSoknad', () => ({
+vi.mock('../../queryhooks/useVedtakForSoknad', () => ({
     useVedtakForSoknad: (...args: unknown[]) => mockUseVedtakForSoknad(...args),
 }))
 
-vi.mock('../utils/useValgtFnr', () => ({
+vi.mock('../../utils/useValgtFnr', () => ({
     useValgtFnr: () => ({ fnr: '12345678901' }),
 }))
 

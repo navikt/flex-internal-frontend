@@ -6,9 +6,9 @@ import {
     PeriodebekreftelseResponse,
     useFlexArbeidssokerperioder,
     ArbeidssokerperiodeResponse,
-} from '../queryhooks/useFlexArbeidssokerperioder'
-import { useOppdaterArbeidssokerperiodeIdMutation } from '../queryhooks/useOppdaterArbeidssokerperiodeId'
-import { toDate } from '../utils/dato-utils'
+} from '../../queryhooks/useFlexArbeidssokerperioder'
+import { useOppdaterArbeidssokerperiodeIdMutation } from '../../queryhooks/useOppdaterArbeidssokerperiodeId'
+import { toDate } from '../../utils/dato-utils'
 
 const EndreArbeidssokerperiodeId: React.FC<{ periode: ArbeidssokerperiodeResponse }> = ({ periode }) => {
     const [arbeidssokerperiodeId, setArbeidssokerperiodeId] = useState('')

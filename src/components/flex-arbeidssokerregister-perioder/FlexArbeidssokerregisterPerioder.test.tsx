@@ -4,7 +4,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 
-import { FlexInternalResponse } from '../queryhooks/useFlexArbeidssokerperioder'
+import { FlexInternalResponse } from '../../queryhooks/useFlexArbeidssokerperioder'
 
 import ArbeidssokerperioderTable from './FlexArbeidssokerregisterPerioder'
 
