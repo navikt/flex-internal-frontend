@@ -1,11 +1,13 @@
 import React, { useEffect } from 'react'
-import { Alert, BodyShort, Box, Button, DatePicker, Heading, HStack, VStack, useDatepicker } from '@navikt/ds-react'
+import { BodyShort, Box, Button, DatePicker, Heading, HStack, InfoCard, VStack, useDatepicker } from '@navikt/ds-react'
+import { CheckmarkCircleIcon, XMarkIcon } from '@navikt/aksel-icons'
 import { useIsMutating } from '@tanstack/react-query'
 
 import { FtaVedtak } from '../../queryhooks/useFtaVedtak'
 import { ArbeidssokerperiodeResponse } from '../../queryhooks/useFlexArbeidssokerperioder'
 import { useOppdaterFriskmeldtPeriode } from '../../queryhooks/useOppdaterFriskmeldtPeriode'
 import { formaterDato, toDatePaakrevd } from '../../utils/dato-utils'
+import Alert from '../alert/Alert'
 
 interface Props {
     fnr: string
@@ -110,9 +112,21 @@ export const EndreFriskmeldtPeriode = ({ fnr, vedtak, perioder }: Props) => {
                 </HStack>
                 {oppdaterPeriode.isError && <Alert variant="error">{oppdaterPeriode.error.message}</Alert>}
                 {oppdaterPeriode.isSuccess && (
-                    <Alert variant="success" closeButton onClose={() => oppdaterPeriode.reset()}>
-                        Datoene er oppdatert.
-                    </Alert>
+                    <InfoCard data-color="success">
+                        <HStack align="start" gap="space-8" wrap={false}>
+                            <InfoCard.Message className="min-w-0 flex-1" icon={<CheckmarkCircleIcon aria-hidden />}>
+                                Datoene er oppdatert.
+                            </InfoCard.Message>
+                            <Button
+                                type="button"
+                                data-color="neutral"
+                                variant="tertiary"
+                                size="small"
+                                onClick={() => oppdaterPeriode.reset()}
+                                icon={<XMarkIcon title="Lukk" />}
+                            />
+                        </HStack>
+                    </InfoCard>
                 )}
                 <HStack>
                     <Button

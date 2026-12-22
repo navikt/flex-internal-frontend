@@ -1,10 +1,10 @@
 import { Fragment } from 'react'
-import { Alert } from '@navikt/ds-react'
 import { format } from 'date-fns'
 
 import { SykmeldingGruppering } from '../../utils/gruppering'
 import { erGyldigDato } from '../../utils/dato-utils'
 import { maxTom, minFom } from '../../utils/overlapp'
+import Alert from '../alert/Alert'
 
 function finnUglerIMosen(sykmeldingGruppering: Map<string, SykmeldingGruppering>) {
     const ugler: string[] = []
@@ -48,7 +48,7 @@ export default function KlippBugInfo({
     }
 
     return (
-        <Alert variant="info" size="small" className="[&>div]:max-w-max">
+        <Alert variant="info" className="[&>div]:max-w-max">
             <ul>
                 {bugs.map((bug, key) => (
                     <li key={key}>{bug}</li>

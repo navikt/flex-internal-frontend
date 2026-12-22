@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { differenceInCalendarDays, format, isBefore } from 'date-fns'
 import {
-    Alert,
     BodyLong,
     Button,
     DatePicker,
@@ -18,6 +17,7 @@ import {
 import { ArrowsCirclepathIcon, FileIcon, TrashIcon } from '@navikt/aksel-icons'
 import { useQueryClient } from '@tanstack/react-query'
 
+import Alert from '../components/alert/Alert'
 import { initialProps } from '../initialprops/initialProps'
 import { useArbeidssoker, ArbeidssokerDetaljer } from '../queryhooks/useArbeidssoker'
 import { useSoknader } from '../queryhooks/useSoknader'

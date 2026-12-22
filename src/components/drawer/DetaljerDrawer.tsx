@@ -1,11 +1,12 @@
 import React, { useEffect, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
-import { Alert, Button, Heading, ToggleGroup } from '@navikt/ds-react'
+import { Button, Heading, ToggleGroup } from '@navikt/ds-react'
 import { XMarkIcon, SidebarRightIcon } from '@navikt/aksel-icons'
 
 import { useSoknadKafkaformat } from '../../queryhooks/useSoknadKafkaformat'
 import { useVedtakForSoknad } from '../../queryhooks/useVedtakForSoknad'
 import { useValgtFnr } from '../../utils/useValgtFnr'
+import Alert from '../alert/Alert'
 import { Filter } from '../filter/Filter'
 import { SammenlignDetaljer } from '../SammenlignDetaljer'
 import { VedtakOppsummering } from '../vedtak-oppsummering/VedtakOppsummering'

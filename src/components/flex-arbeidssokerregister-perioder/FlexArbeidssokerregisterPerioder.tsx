@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Alert, Button, Detail, Heading, Table, TextField } from '@navikt/ds-react'
+import { Button, Detail, Heading, Table, TextField } from '@navikt/ds-react'
 import { format } from 'date-fns'
 
 import {
@@ -9,6 +9,7 @@ import {
 } from '../../queryhooks/useFlexArbeidssokerperioder'
 import { useOppdaterArbeidssokerperiodeIdMutation } from '../../queryhooks/useOppdaterArbeidssokerperiodeId'
 import { toDate } from '../../utils/dato-utils'
+import Alert from '../alert/Alert'
 
 const EndreArbeidssokerperiodeId: React.FC<{ periode: ArbeidssokerperiodeResponse }> = ({ periode }) => {
     const [arbeidssokerperiodeId, setArbeidssokerperiodeId] = useState('')
@@ -178,9 +179,7 @@ const ArbeidssokerperioderTable: React.FC<ArbeidssokerperioderTableProps> = ({ f
                                                 periodebekreftelser={periode.periodebekreftelser}
                                             />
                                         ) : (
-                                            <Alert variant="info" size="small">
-                                                Ingen periodebekreftelser funnet.
-                                            </Alert>
+                                            <Alert variant="info">Ingen periodebekreftelser funnet.</Alert>
                                         )}
                                     </Table.DataCell>
                                 </Table.Row>
