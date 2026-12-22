@@ -8,9 +8,9 @@ import { filtrerPaFilter } from '../../utils/filterlogikk'
 import gruppertOgFiltrert from '../../utils/gruppering'
 import { hentDatospenn, validerSykmeldingsDatoer } from '../../utils/sykmeldingValidering'
 import { beregnAktivTidsvindu, erPeriodeInnenforTidsvindu } from '../../utils/tidslinjeUtils'
-import type { DrawerInnhold } from '../DetaljerDrawer'
-import { lagSammenlignDrawerInnhold } from '../DetaljerDrawer'
-import type { Filter } from '../Filter'
+import type { DrawerInnhold } from '../drawer/DetaljerDrawer'
+import { lagSammenlignDrawerInnhold } from '../drawer/DetaljerDrawer'
+import type { Filter } from '../filter/Filter'
 import {
     grupperSykmeldingerPaArbeidsgiver,
     perioderMedDatoer,

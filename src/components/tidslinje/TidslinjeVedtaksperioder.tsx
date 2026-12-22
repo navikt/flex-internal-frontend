@@ -6,12 +6,11 @@ import {
     ForelagteOpplysningerDbRecord,
     FullVedtaksperiodeBehandling,
     VedtaksperiodeBehandlingStatusDbRecord,
-} from '../queryhooks/useVedtaksperioderMedInntektsmeldinger'
-import { formaterDato, toDate } from '../utils/dato-utils'
-import { sporingUrl } from '../utils/environment'
-import { formatterTimestamp } from '../utils/formatterDatoer'
-
-import { VelgManederKnapp } from './VelgManederKnapp'
+} from '../../queryhooks/useVedtaksperioderMedInntektsmeldinger'
+import { formaterDato, toDate } from '../../utils/dato-utils'
+import { sporingUrl } from '../../utils/environment'
+import { formatterTimestamp } from '../../utils/formatterDatoer'
+import { VelgManederKnapp } from '../VelgManederKnapp'
 
 export function TidslinjeVedtaksperioder({
     vedtaksperioder,

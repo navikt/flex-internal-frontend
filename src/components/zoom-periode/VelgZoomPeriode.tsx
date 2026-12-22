@@ -2,7 +2,7 @@ import { Button, HStack } from '@navikt/ds-react'
 import { isAfter, subMonths, subYears } from 'date-fns'
 import React from 'react'
 
-import { now, tilOsloDatoFraDato } from '../utils/dato-utils'
+import { now, tilOsloDatoFraDato } from '../../utils/dato-utils'
 
 interface VelgZoomPeriodeProps {
     setFraDato: (date: Date | null) => void

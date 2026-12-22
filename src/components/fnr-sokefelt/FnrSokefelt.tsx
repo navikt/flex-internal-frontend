@@ -2,10 +2,10 @@ import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react'
 import { BodyShort, Chips, InlineMessage, Search } from '@navikt/ds-react'
 import { useQueryClient } from '@tanstack/react-query'
 
-import { validerFnr, validerIdent } from '../utils/inputValidering'
-import { useValgtFnr } from '../utils/useValgtFnr'
-import { useAktorIdOppslag } from '../utils/useAktorIdOppslag'
-import { useIdenter } from '../queryhooks/useIdenter'
+import { validerFnr, validerIdent } from '../../utils/inputValidering'
+import { useValgtFnr } from '../../utils/useValgtFnr'
+import { useAktorIdOppslag } from '../../utils/useAktorIdOppslag'
+import { useIdenter } from '../../queryhooks/useIdenter'
 
 type Valideringstype = 'fnr' | 'ident' | 'fnrEllerAktorId'
 

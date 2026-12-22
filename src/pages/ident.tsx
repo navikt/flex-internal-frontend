@@ -1,7 +1,7 @@
 import React from 'react'
 import { Table, VStack } from '@navikt/ds-react'
 
-import FnrSokefelt from '../components/FnrSokefelt'
+import FnrSokefelt from '../components/fnr-sokefelt/FnrSokefelt'
 import { initialProps } from '../initialprops/initialProps'
 import { useIdenter } from '../queryhooks/useIdenter'
 import { useValgtFnr } from '../utils/useValgtFnr'

@@ -6,8 +6,8 @@ import { erPeriodeInnenforTidsvindu } from '../../utils/tidslinjeUtils'
 import { formaterDato, toDate } from '../../utils/dato-utils'
 import { sorterSykmeldingGrupperEtterSignaturDato } from '../../utils/kombinertTidslinjeSortering'
 import { ikonForSykmeldingPerioder, ikonParForSykmeldingPerioder } from '../../utils/tidslinjeIkonUtils'
-import type { DrawerInnhold } from '../DetaljerDrawer'
-import { lagSykmeldingDrawerInnhold } from '../DetaljerDrawer'
+import type { DrawerInnhold } from '../drawer/DetaljerDrawer'
+import { lagSykmeldingDrawerInnhold } from '../drawer/DetaljerDrawer'
 import ViktigeFeltForSykmelding from '../periodeinfo/ViktigeFeltForSykmelding'
 import {
     perioderMedDatoer,

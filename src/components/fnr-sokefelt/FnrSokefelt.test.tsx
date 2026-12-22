@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
 import FnrSokefelt from './FnrSokefelt'
 
-vi.mock('../utils/useValgtFnr', () => ({
+vi.mock('../../utils/useValgtFnr', () => ({
     useValgtFnr: () => ({
         fnr: '12345678901',
         settFnr: vi.fn(),

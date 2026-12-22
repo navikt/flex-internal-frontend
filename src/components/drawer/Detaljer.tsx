@@ -1,8 +1,7 @@
 import React, { Fragment } from 'react'
 
-import { erGyldigDato, formaterDato, toDate } from '../utils/dato-utils'
-
-import { Filter, FilterFelt } from './Filter'
+import { erGyldigDato, formaterDato, toDate } from '../../utils/dato-utils'
+import { Filter, FilterFelt } from '../filter/Filter'
 
 const erObjekt = (verdi: unknown): verdi is Record<string, unknown> =>
     typeof verdi === 'object' && verdi !== null && !Array.isArray(verdi)

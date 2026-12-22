@@ -1,12 +1,12 @@
 import React from 'react'
 import { HStack } from '@navikt/ds-react'
 
-import FnrSokefelt from '../components/FnrSokefelt'
-import IdOppslagSokefelt from '../components/IdOppslagSokefelt'
+import FnrSokefelt from '../components/fnr-sokefelt/FnrSokefelt'
+import IdOppslagSokefelt from '../components/id-oppslag-sokefelt/IdOppslagSokefelt'
 import { initialProps, PrefetchResults } from '../initialprops/initialProps'
 import { useSoknader } from '../queryhooks/useSoknader'
 import { useSykmeldinger } from '../queryhooks/useSykmeldinger'
-import TidslinjeKombinert from '../components/TidslinjeKombinert'
+import TidslinjeKombinert from '../components/tidslinje/TidslinjeKombinert'
 import { useValgtFnr } from '../utils/useValgtFnr'
 
 const Index = ({ erMockBackend }: Pick<PrefetchResults, 'erMockBackend'>) => {

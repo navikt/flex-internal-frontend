@@ -8,8 +8,8 @@ import {
     FullVedtaksperiodeBehandling,
     useVedtaksperioderMedInntektsmeldinger,
 } from '../queryhooks/useVedtaksperioderMedInntektsmeldinger'
-import FnrSokefelt from '../components/FnrSokefelt'
-import { TidslinjeVedtaksperioder } from '../components/TidslinjeVedtaksperioder'
+import FnrSokefelt from '../components/fnr-sokefelt/FnrSokefelt'
+import { TidslinjeVedtaksperioder } from '../components/tidslinje/TidslinjeVedtaksperioder'
 import { fetchJsonMedRequestId } from '../utils/fetch'
 import { InntektsmeldingView } from '../components/Inntektsmeldinger'
 import { isNotProd, spannerUrl, sporingUrl } from '../utils/environment'

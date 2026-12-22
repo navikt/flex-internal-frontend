@@ -4,8 +4,8 @@ import { act, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { FtaVedtak } from '../queryhooks/useFtaVedtak'
-import { ArbeidssokerperiodeResponse } from '../queryhooks/useFlexArbeidssokerperioder'
+import { FtaVedtak } from '../../queryhooks/useFtaVedtak'
+import { ArbeidssokerperiodeResponse } from '../../queryhooks/useFlexArbeidssokerperioder'
 
 import { EndreFriskmeldtPeriode } from './EndreFriskmeldtPeriode'
 
